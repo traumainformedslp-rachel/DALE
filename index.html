@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DALE — Developmental Adolescent Literacy Experiences | Pilot Survey v0.1</title>
+<meta name="description" content="DALE (Developmental Adolescent Literacy Experiences) Pilot Survey v0.1 — a 34-item digital survey measuring adolescent literacy risk and resilience across five domains.">
+<meta name="author" content="Rachel Terra Norton, MS, CCC-SLP">
+<meta property="og:title" content="DALE — Developmental Adolescent Literacy Experiences">
+<meta property="og:description" content="A pilot survey measuring adolescent literacy risk and resilience across genetic, environmental, literacy, self-regulation, and identity domains.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f0f1f3;--surface:#fff;--surfaceAlt:#f5f6f8;--border:#c5c8cf;--borderLight:#dcdee4;--text:#1a1a2a;--textMed:#3a3c50;--muted:#5a6a78;--teal:#3D5076;--tealDark:#2a3d5e;--tealDeep:#002051;--tealLight:#cdd4e2;--tealFaint:#e8edf3;--navy:#002051;--gold:#C6B531;--goldBg:#fefadd;--goldBorder:#d8cc60;--green:#3d6d18;--greenBg:#ecf2e4;--red:#a63d3d;--redBg:#fdf0ef;--redBorder:#d4a0a0;--warm:#fefadd;--warmBorder:#e0d470;--radius:6px;--shadow:0 1px 4px rgba(0,32,81,.06);--clr-demo:#5a6a78;--clr-genetic:#0072B2;--clr-environ:#009E73;--clr-literacy:#D55E00;--clr-selfreg:#E69F00;--clr-identity:#CC79A7;--clr-voice:#56B4E9;--clr-scores:#3D5076}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14.5px;line-height:1.55}
+
+/* ─── Header ─── */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--tealDeep);padding:0 28px;display:flex;align-items:center;height:52px;gap:18px}
+header h1{font-size:15px;font-weight:600;color:#fff;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 span{font-weight:400;opacity:.6;margin-left:2px}
+.header-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.autosave-badge{font-size:10px;color:rgba(255,255,255,.5);font-weight:500;display:flex;align-items:center;gap:5px;margin-right:8px}
+.autosave-badge .dot{width:6px;height:6px;border-radius:50%;background:#4db8b8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.btn{font-family:inherit;font-size:12.5px;font-weight:600;padding:7px 18px;border-radius:4px;border:none;cursor:pointer;transition:all .15s;white-space:nowrap;letter-spacing:.02em}
+.btn-outline{background:transparent;color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.3)}.btn-outline:hover{background:rgba(255,255,255,.1)}
+.btn-teal{background:var(--teal);color:#fff;border:1.5px solid var(--teal)}.btn-teal:hover{background:var(--tealDark)}
+.btn-ghost{background:transparent;color:var(--teal);border:1.5px solid var(--border)}.btn-ghost:hover{border-color:var(--teal);background:var(--tealFaint)}
+.btn-danger{background:transparent;color:var(--red);border:1.5px solid var(--redBorder);font-size:11px}.btn-danger:hover{background:var(--redBg)}
+
+/* ─── Progress Bar ─── */
+.progress-bar{height:3px;background:var(--tealDark);position:fixed;top:52px;left:0;right:0;z-index:99}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4db8b8,#7edede);transition:width .4s;border-radius:0 2px 2px 0}
+
+/* ─── Layout ─── */
+.layout{padding-top:60px;max-width:920px;margin:0 auto;padding-left:24px;padding-right:24px;padding-bottom:80px}
+
+/* ─── Section Headers ─── */
+.section-head{margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid var(--teal)}
+.section-head h2{font-size:20px;font-weight:700;color:var(--tealDeep)}
+.section-head p{color:var(--muted);font-size:13px;margin-top:4px}
+.section-head[data-color="demo"]{border-left:4px solid var(--clr-demo);padding-left:14px}
+.section-head[data-color="genetic"]{border-left:4px solid var(--clr-genetic);padding-left:14px}
+.section-head[data-color="environ"]{border-left:4px solid var(--clr-environ);padding-left:14px}
+.section-head[data-color="literacy"]{border-left:4px solid var(--clr-literacy);padding-left:14px}
+.section-head[data-color="selfreg"]{border-left:4px solid var(--clr-selfreg);padding-left:14px}
+.section-head[data-color="identity"]{border-left:4px solid var(--clr-identity);padding-left:14px}
+.section-head[data-color="voice"]{border-left:4px solid var(--clr-voice);padding-left:14px}
+.section-head[data-color="scores"]{border-left:4px solid var(--clr-scores);padding-left:14px}
+
+/* ─── Cards ─── */
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:24px 28px;margin-bottom:20px;box-shadow:var(--shadow)}
+
+/* ─── Form Elements ─── */
+.form-group{margin-bottom:14px}
+.form-group label,.q-label-head{display:block;font-size:11.5px;font-weight:600;color:var(--navy);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.q-label{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;display:block;line-height:1.5}
+.q-label .q-num{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:var(--teal);width:24px;height:24px;border-radius:6px;margin-right:8px;vertical-align:middle;flex-shrink:0}
+input[type="text"],input[type="date"],input[type="number"],textarea,select{width:100%;font-family:inherit;font-size:13.5px;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(43,103,119,.1)}
+input::placeholder,textarea::placeholder{color:var(--muted);font-style:italic;font-size:12.5px}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+
+/* ─── Radio Pills ─── */
+.radio-pills{display:flex;flex-wrap:wrap;gap:6px}
+.radio-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:12.5px;font-weight:500;cursor:pointer;transition:all .15s;background:var(--surface);user-select:none}
+.radio-pill:hover{border-color:var(--teal);background:var(--tealFaint)}
+.radio-pill input[type="radio"]{accent-color:var(--teal)}
+.radio-pill:has(input:checked){border-color:var(--teal);background:var(--tealFaint);box-shadow:0 0 0 1px var(--teal)}
+
+/* ─── Checkbox Items ─── */
+.focus-item{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;font-size:13px;cursor:pointer;border-radius:var(--radius);transition:background .1s;border-bottom:1px solid var(--borderLight)}
+.focus-item:last-child{border-bottom:none}
+.focus-item:hover{background:var(--tealFaint)}
+.focus-item input[type="checkbox"]{accent-color:var(--teal);margin-top:3px;flex-shrink:0;width:15px;height:15px;cursor:pointer}
+.focus-item:has(input:checked){background:var(--tealFaint)}
+.checkbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+
+/* ─── Callout Boxes ─── */
+.callout{padding:14px 18px;border-radius:var(--radius);margin:12px 0;font-size:13px;line-height:1.6;border-left:4px solid}
+.callout.info{background:var(--tealFaint);border-color:var(--teal);color:var(--tealDeep)}
+.callout.gold{background:var(--goldBg);border-color:var(--gold);color:#6b5800}
+
+/* ─── Sub Headings ─── */
+.sub{font-size:13px;font-weight:700;color:var(--tealDeep);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.sub::before{content:"";flex:0 0 3px;height:14px;background:var(--teal);border-radius:2px}
+
+/* ─── Question Items ─── */
+.q-item{margin-bottom:20px}
+.q-item:last-child{margin-bottom:0}
+.q-hint{font-size:12px;color:var(--muted);font-style:italic;margin-top:-4px;margin-bottom:8px}
+
+/* ─── Text Inline ─── */
+.text-inline{border:none;border-bottom:1.5px solid var(--border);background:transparent;padding:4px 8px;font-size:13px;font-family:inherit;color:var(--text);width:240px;outline:none;transition:border-color .15s;margin-left:6px}
+.text-inline:focus{border-bottom-color:var(--teal)}
+
+/* ─── Score Table ─── */
+.score-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+.score-table th{background:var(--tealLight);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--tealDeep);padding:8px 10px;text-align:left;font-weight:700;border:1px solid var(--borderLight)}
+.score-table td{padding:6px 10px;border:1px solid var(--borderLight);vertical-align:middle}
+.score-table tr:nth-child(even) td{background:var(--surfaceAlt)}
+
+/* ─── Score Dashboard ─── */
+.score-card{background:var(--surface);border:1.5px solid var(--teal);border-radius:8px;box-shadow:0 4px 16px rgba(0,32,81,.08);padding:24px 28px;margin-bottom:20px}
+.score-heading{font-size:16px;font-weight:700;color:var(--tealDeep);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.score-heading::before{content:'';display:inline-block;width:4px;height:20px;background:var(--teal);border-radius:2px}
+.score-row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.score-domain{width:170px;flex-shrink:0;font-size:13px;font-weight:600;color:var(--text)}
+.score-raw{width:65px;flex-shrink:0;font-size:13px;color:var(--muted);text-align:right}
+.score-bar-wrap{flex:1;height:20px;background:var(--tealFaint);border-radius:10px;overflow:hidden;position:relative}
+.score-bar-fill{height:100%;border-radius:10px;transition:width .5s ease;min-width:2px}
+.score-pct{width:52px;flex-shrink:0;font-size:14px;font-weight:700;text-align:right}
+.fas-row{margin-bottom:12px}
+.fas-label{font-size:13px;font-weight:600;color:var(--text)}
+.fas-value{font-size:22px;font-weight:700;color:var(--tealDeep)}
+.fas-category{display:inline-block;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600;margin-left:8px}
+.fas-low{background:var(--redBg);color:var(--red)}
+.fas-medium{background:var(--goldBg);color:#856404}
+.fas-high{background:var(--greenBg);color:var(--green)}
+.fas-vhigh{background:var(--tealFaint);color:var(--tealDeep)}
+.score-divider{border:none;border-top:1px solid var(--borderLight);margin:16px 0}
+
+/* ─── Footer Text ─── */
+.footer-text{font-size:11.5px;text-align:center;color:var(--muted);padding:30px 20px 20px;line-height:1.6}
+.footer-text strong{color:var(--textMed)}
+
+/* ─── Report Modal ─── */
+#report-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,32,81,.5);backdrop-filter:blur(4px);overflow-y:auto}
+#report-modal.show{display:block}
+.report-inner{max-width:800px;margin:30px auto;background:#fff;border-radius:8px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.report-actions{position:sticky;top:0;background:var(--tealDeep);padding:14px 24px;border-radius:8px 8px 0 0;display:flex;gap:8px;z-index:10;align-items:center}
+.report-actions span{color:rgba(255,255,255,.7);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-right:auto}
+#report-container{padding:36px 40px 40px;font-size:13.5px;line-height:1.7;color:#1a1a2a}
+
+/* Report Styles */
+
+
+.rpt-header{text-align:center;margin-bottom:20px;padding-bottom:16px;border-bottom:3px solid var(--teal)}
+.rpt-header h1{font-size:20px;font-weight:700;color:var(--tealDeep);margin-bottom:3px}
+.rpt-header .rpt-sub{font-size:12px;color:var(--muted)}
+.rpt-h2{font-size:15px;font-weight:700;color:var(--tealDeep);border-bottom:2px solid var(--teal);padding-bottom:4px;margin:24px 0 12px}
+.rpt-h3{font-size:13.5px;font-weight:700;color:var(--navy);margin:16px 0 6px}
+.rpt-info-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+.rpt-info-table td{padding:6px 10px;border:1px solid var(--borderLight);white-space:nowrap}
+.rpt-info-table strong{color:var(--tealDeep)}
+.rpt-explainer{background:var(--surfaceAlt);border:1px solid var(--borderLight);border-radius:var(--radius);padding:14px 18px;font-size:13px;line-height:1.7;color:var(--textMed);margin-bottom:14px}
+.rpt-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.rpt-table th{background:var(--tealFaint);font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--tealDeep);padding:7px 10px;text-align:left;font-weight:700;border:1px solid var(--borderLight)}
+.rpt-table td{padding:6px 10px;border:1px solid var(--borderLight)}
+.rpt-table tr:nth-child(even) td{background:var(--surfaceAlt)}
+.rpt-narrative{font-size:13.5px;line-height:1.7;margin-bottom:8px}
+.rpt-narrative strong{color:var(--tealDeep)}
+.rpt-bar-wrap{height:16px;background:var(--tealFaint);border-radius:8px;overflow:hidden;margin:6px 0}
+.rpt-bar-fill{height:100%;border-radius:8px;min-width:2px}
+.rpt-composite-bar{height:24px;background:var(--tealFaint);border-radius:12px;overflow:hidden;margin:8px 0}
+.rpt-composite-fill{height:100%;border-radius:12px;min-width:2px}
+.rpt-badge{display:inline-block;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600}
+.rpt-badge-red{background:var(--redBg);color:var(--red)}
+.rpt-badge-gold{background:var(--goldBg);color:#856404}
+.rpt-badge-teal{background:var(--tealFaint);color:var(--tealDeep)}
+.rpt-badge-green{background:var(--greenBg);color:var(--green)}
+.rpt-voice-box{background:var(--surfaceAlt);border:1px solid var(--borderLight);border-radius:var(--radius);padding:14px 18px;margin:8px 0 14px}
+.rpt-voice-prompt{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.rpt-voice-text{font-size:13.5px;line-height:1.7;color:var(--textMed);font-style:italic}
+.rpt-footer{text-align:center;font-size:11px;color:var(--muted);margin-top:16px;padding-top:10px;border-top:1.5px solid var(--borderLight)}
+
+/* ─── Print CSS ─── */
+@media print{
+  body{background:#fff!important;font-size:12.5px;color:#1a1a2a}
+  header,.progress-bar,.report-actions,.layout{display:none!important}
+  #report-modal{display:block!important;position:static!important;background:#fff!important;overflow:visible!important}
+  .report-inner{margin:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;max-width:100%!important;background:#fff!important}
+  #report-container{padding:0!important}
+  .rpt-header{margin-bottom:16px;padding-bottom:14px;border-bottom:3px solid #3D5076}
+  .rpt-header h1{font-size:18px;color:#002051}
+  .rpt-header .rpt-sub{font-size:11px}
+  .rpt-h2{font-size:13.5px;color:#002051;border-bottom:2px solid #3D5076;padding-bottom:3px;margin:20px 0 10px;page-break-after:avoid;break-after:avoid}
+  .rpt-h3{font-size:12.5px;color:#002051;margin:14px 0 6px;page-break-after:avoid;break-after:avoid}
+  .rpt-info-table{font-size:12px}
+  .rpt-info-table td{padding:5px 8px;border-color:#c5c8cf}
+  .rpt-info-table strong{color:#002051}
+  .rpt-explainer{font-size:12px;padding:10px 14px;border-color:#c5c8cf;line-height:1.65}
+  .rpt-table{font-size:12px;page-break-inside:avoid;break-inside:avoid}
+  .rpt-table th{font-size:10px;padding:5px 8px;background:#e8edf3!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-table td{padding:5px 8px}
+  .rpt-table tr:nth-child(even) td{background:#f5f6f8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-narrative{font-size:12.5px;line-height:1.65;orphans:3;widows:3}
+  .rpt-bar-wrap,.rpt-composite-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-bar-fill,.rpt-composite-fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-badge,.rpt-badge-red,.rpt-badge-gold,.rpt-badge-teal,.rpt-badge-green{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-voice-box{page-break-inside:avoid;break-inside:avoid;background:#f5f6f8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rpt-footer{font-size:10px;margin-top:14px;padding-top:8px}
+  @page{margin:.55in .7in .6in .7in;size:letter}
+}
+
+/* ─── Responsive ─── */
+@media(max-width:768px){
+  header{padding:0 14px;gap:10px}
+  header h1{font-size:13px}
+  header h1 span{display:none}
+  .header-right .btn{padding:5px 10px;font-size:11px}
+  .layout{padding-left:14px;padding-right:14px}
+  .card,.score-card{padding:18px 16px}
+  .radio-pills{gap:5px}
+  .radio-pill{padding:5px 10px;font-size:11.5px}
+  .checkbox-grid{grid-template-columns:1fr}
+  .score-row{flex-wrap:wrap}
+  .score-domain{width:100%}
+  .score-raw{width:auto}
+  #report-container{padding:20px 16px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <h1>DALE <span>| Developmental Adolescent Literacy Experiences</span></h1>
+  <div class="header-right">
+    <span class="autosave-badge" id="autosaveBadge"><span class="dot"></span>Autosaved</span>
+    <button class="btn btn-teal" onclick="generateReport()">Generate Report</button>
+    <button class="btn btn-outline" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn btn-outline btn-danger" onclick="clearForm()">Clear Form</button>
+  </div>
+</header>
+
+<!-- ═══ PROGRESS BAR ═══ -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+<!-- ═══ REPORT MODAL ═══ -->
+<div id="report-modal">
+  <div class="report-inner">
+    <div class="report-actions">
+      <span>Report Preview</span>
+      <button class="btn btn-outline" onclick="window.print()">Print Report</button>
+      <button class="btn btn-outline" onclick="downloadReport()">Download HTML</button>
+      <button class="btn btn-outline" onclick="document.getElementById('report-modal').classList.remove('show')">Close</button>
+    </div>
+    <div id="report-container"></div>
+  </div>
+</div>
+
+<!-- ═══ MAIN LAYOUT ═══ -->
+<div class="layout">
+
+  <!-- ═══ INTRO ═══ -->
+  <div class="section-head">
+    <h2>DALE Survey</h2>
+    <p>Developmental Adolescent Literacy Experiences | Pilot Survey v0.1</p>
+  </div>
+
+  <div class="callout gold" style="margin-bottom:24px">
+    <strong>Welcome!</strong> This survey asks about your reading experiences, how you manage learning, and how you see yourself as a learner. There are no right or wrong answers. Your responses are confidential and will help us understand the experiences of adolescent readers. This takes about 10-15 minutes.
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PART 1: ABOUT YOU (Demographics)                   -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="demo">
+    <h2>Part 1 &mdash; About You</h2>
+    <p>Demographics (not scored)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      These questions help us understand who is completing this survey. Your answers are confidential.
+    </div>
+
+    <!-- Q1: Age -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">1</span> How old are you?</label>
+      <div class="radio-pills" data-name="q1_age">
+        <label class="radio-pill"><input type="radio" name="q1_age" value="11-12"><span>11-12</span></label>
+        <label class="radio-pill"><input type="radio" name="q1_age" value="13-14"><span>13-14</span></label>
+        <label class="radio-pill"><input type="radio" name="q1_age" value="15-16"><span>15-16</span></label>
+        <label class="radio-pill"><input type="radio" name="q1_age" value="17-18"><span>17-18</span></label>
+        <label class="radio-pill"><input type="radio" name="q1_age" value="19-21"><span>19-21</span></label>
+      </div>
+    </div>
+
+    <!-- Q2: Grade -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">2</span> What grade are you in?</label>
+      <div class="radio-pills" data-name="q2_grade">
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="7th"><span>7th</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="8th"><span>8th</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="9th"><span>9th</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="10th"><span>10th</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="11th"><span>11th</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="12th"><span>12th</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="12+"><span>12+</span></label>
+        <label class="radio-pill"><input type="radio" name="q2_grade" value="Not currently in a grade"><span>Not currently in a grade</span></label>
+      </div>
+    </div>
+
+    <!-- Q3: Gender -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">3</span> How do you describe your gender?</label>
+      <div class="radio-pills" data-name="q3_gender">
+        <label class="radio-pill"><input type="radio" name="q3_gender" value="Male"><span>Male</span></label>
+        <label class="radio-pill"><input type="radio" name="q3_gender" value="Female"><span>Female</span></label>
+        <label class="radio-pill"><input type="radio" name="q3_gender" value="Non-binary"><span>Non-binary</span></label>
+        <label class="radio-pill"><input type="radio" name="q3_gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+        <label class="radio-pill"><input type="radio" name="q3_gender" value="Self-describe" id="q3_self_radio"><span>Prefer to self-describe</span></label>
+      </div>
+      <div style="margin-top:8px;display:none" id="q3_self_wrap">
+        <input type="text" class="text-inline" id="q3_self_text" aria-label="Self-describe gender" placeholder="Please describe..." style="width:280px">
+      </div>
+    </div>
+
+    <!-- Q4: Race/Ethnicity -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">4</span> How do you describe your race or ethnicity? (Select all that apply)</label>
+      <div class="checkbox-grid" id="q4_race">
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="American Indian or Alaska Native"> American Indian or Alaska Native</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="Asian"> Asian</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="Black or African American"> Black or African American</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="Hispanic or Latino/a/x"> Hispanic or Latino/a/x</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="Middle Eastern or North African"> Middle Eastern or North African</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="Native Hawaiian or Pacific Islander"> Native Hawaiian or Pacific Islander</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="White"> White</label>
+        <label class="focus-item"><input type="checkbox" name="q4_race" value="Another" id="q4_other_cb"> Another race/ethnicity</label>
+        <label class="focus-item" style="grid-column:1/-1"><input type="checkbox" name="q4_race" value="Prefer not to say"> Prefer not to say</label>
+      </div>
+      <div style="margin-top:8px;display:none" id="q4_other_wrap">
+        <input type="text" class="text-inline" id="q4_other_text" aria-label="Specify other race or ethnicity" placeholder="Please specify..." style="width:280px">
+      </div>
+    </div>
+
+    <!-- Q5: School Type -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">5</span> What type of school do you attend?</label>
+      <div class="radio-pills" data-name="q5_school">
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Public School (General education)"><span>Public School (General education)</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Public School (Special education)"><span>Public School (Special education)</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Private therapeutic day school"><span>Private therapeutic day school</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Residential treatment school"><span>Residential treatment school</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Alternative school"><span>Alternative school</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Justice-connected program"><span>Justice-connected program</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="Other" id="q5_other_radio"><span>Other</span></label>
+        <label class="radio-pill"><input type="radio" name="q5_school" value="I'm not sure"><span>I'm not sure</span></label>
+      </div>
+      <div style="margin-top:8px;display:none" id="q5_other_wrap">
+        <input type="text" class="text-inline" id="q5_other_text" aria-label="Specify other school type" placeholder="Please specify..." style="width:280px">
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PART 2: GENETIC PREDISPOSITION                     -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="genetic">
+    <h2>Part 2 &mdash; Genetic Predisposition</h2>
+    <p>Developmental &amp; neurological context (not scored)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      These questions ask about your developmental and family history related to reading and learning. This information helps us understand the biological context of your literacy experiences.
+    </div>
+
+    <!-- Q6: Dyslexia -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">6</span> Have you ever been told you have dyslexia or a reading disability?</label>
+      <div class="radio-pills" data-name="q6_dyslexia">
+        <label class="radio-pill"><input type="radio" name="q6_dyslexia" value="Yes"><span>Yes</span></label>
+        <label class="radio-pill"><input type="radio" name="q6_dyslexia" value="No"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q6_dyslexia" value="I'm not sure"><span>I'm not sure</span></label>
+      </div>
+    </div>
+
+    <!-- Q6b: Family History -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">6b</span> Has anyone in your family (parents, siblings, grandparents) had difficulty with reading or been diagnosed with dyslexia?</label>
+      <div class="radio-pills" data-name="q6b_family_reading">
+        <label class="radio-pill"><input type="radio" name="q6b_family_reading" value="Yes"><span>Yes</span></label>
+        <label class="radio-pill"><input type="radio" name="q6b_family_reading" value="No"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q6b_family_reading" value="I'm not sure"><span>I'm not sure</span></label>
+        <label class="radio-pill"><input type="radio" name="q6b_family_reading" value="Prefer not to say"><span>Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <!-- Q6c: Other Diagnoses -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">6c</span> Have you ever been diagnosed with any of the following? (Select all that apply)</label>
+      <div class="checkbox-grid" id="q6c_diagnoses">
+        <label class="focus-item"><input type="checkbox" name="q6c_diagnoses" value="ADHD"> ADHD or ADD</label>
+        <label class="focus-item"><input type="checkbox" name="q6c_diagnoses" value="Autism Spectrum"> Autism Spectrum</label>
+        <label class="focus-item"><input type="checkbox" name="q6c_diagnoses" value="Speech or Language Disorder"> Speech or Language Disorder</label>
+        <label class="focus-item"><input type="checkbox" name="q6c_diagnoses" value="Intellectual Disability"> Intellectual Disability</label>
+        <label class="focus-item"><input type="checkbox" name="q6c_diagnoses" value="None of the above"> None of the above</label>
+        <label class="focus-item"><input type="checkbox" name="q6c_diagnoses" value="I'm not sure"> I'm not sure</label>
+        <label class="focus-item" style="grid-column:1/-1"><input type="checkbox" name="q6c_diagnoses" value="Prefer not to say"> Prefer not to say</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PART 3: ENVIRONMENT                                -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="environ">
+    <h2>Part 3 &mdash; Environment</h2>
+    <p>Family Affluence Scale (FAS-III) + Educational Opportunity (scored domain)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      These questions ask about your home and school environment. Answer as best you can. There are no right or wrong answers.
+    </div>
+
+    <!-- Q7: Car -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">7</span> Does your family own a car, van, or truck?</label>
+      <div class="radio-pills" data-name="q7_car">
+        <label class="radio-pill"><input type="radio" name="q7_car" value="0"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q7_car" value="1"><span>Yes, one</span></label>
+        <label class="radio-pill"><input type="radio" name="q7_car" value="2"><span>Yes, two or more</span></label>
+      </div>
+    </div>
+
+    <!-- Q8: Bedroom -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">8</span> Do you have your own bedroom for yourself?</label>
+      <div class="radio-pills" data-name="q8_bedroom">
+        <label class="radio-pill"><input type="radio" name="q8_bedroom" value="0"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q8_bedroom" value="1"><span>Yes</span></label>
+        <label class="radio-pill"><input type="radio" name="q8_bedroom" value="missing"><span>Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <!-- Q9: Computers -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">9</span> How many computers does your family own? (including laptops and tablets, not counting game consoles or smartphones)</label>
+      <div class="radio-pills" data-name="q9_computers">
+        <label class="radio-pill"><input type="radio" name="q9_computers" value="0"><span>None</span></label>
+        <label class="radio-pill"><input type="radio" name="q9_computers" value="1"><span>One</span></label>
+        <label class="radio-pill"><input type="radio" name="q9_computers" value="2"><span>Two</span></label>
+        <label class="radio-pill"><input type="radio" name="q9_computers" value="3"><span>More than two</span></label>
+      </div>
+    </div>
+
+    <!-- Q10: Bathrooms -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">10</span> How many bathrooms (room with a bath/shower or both) are in your home?</label>
+      <div class="radio-pills" data-name="q10_bathrooms">
+        <label class="radio-pill"><input type="radio" name="q10_bathrooms" value="0"><span>None</span></label>
+        <label class="radio-pill"><input type="radio" name="q10_bathrooms" value="1"><span>One</span></label>
+        <label class="radio-pill"><input type="radio" name="q10_bathrooms" value="2"><span>Two</span></label>
+        <label class="radio-pill"><input type="radio" name="q10_bathrooms" value="3"><span>More than two</span></label>
+      </div>
+    </div>
+
+    <!-- Q11: Dishwasher -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">11</span> Does your family have a dishwasher at home?</label>
+      <div class="radio-pills" data-name="q11_dishwasher">
+        <label class="radio-pill"><input type="radio" name="q11_dishwasher" value="0"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q11_dishwasher" value="1"><span>Yes</span></label>
+        <label class="radio-pill"><input type="radio" name="q11_dishwasher" value="missing"><span>Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <!-- Q12: Holidays -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">12</span> During the past 12 months, how many times did you travel away on holiday (vacation) with your family?</label>
+      <div class="radio-pills" data-name="q12_holidays">
+        <label class="radio-pill"><input type="radio" name="q12_holidays" value="0"><span>Not at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q12_holidays" value="1"><span>Once</span></label>
+        <label class="radio-pill"><input type="radio" name="q12_holidays" value="2"><span>Twice</span></label>
+        <label class="radio-pill"><input type="radio" name="q12_holidays" value="3"><span>More than two times</span></label>
+      </div>
+    </div>
+
+    <div class="sub">Educational Opportunity</div>
+
+    <!-- Q13: Disciplinary -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">13</span> Have you ever had a suspension, expulsion, or other major disciplinary action at school?</label>
+      <div class="radio-pills" data-name="q13_discipline">
+        <label class="radio-pill"><input type="radio" name="q13_discipline" value="Yes"><span>Yes</span></label>
+        <label class="radio-pill"><input type="radio" name="q13_discipline" value="No"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q13_discipline" value="Prefer not to say"><span>Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <!-- Q14: Special Ed -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">14</span> Have you ever received special education services (like an IEP or 504 plan)?</label>
+      <div class="radio-pills" data-name="q14_sped">
+        <label class="radio-pill"><input type="radio" name="q14_sped" value="Yes"><span>Yes</span></label>
+        <label class="radio-pill"><input type="radio" name="q14_sped" value="No"><span>No</span></label>
+        <label class="radio-pill"><input type="radio" name="q14_sped" value="I'm not sure"><span>I'm not sure</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PART 4: LITERACY                                   -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="literacy">
+    <h2>Part 4 &mdash; Literacy</h2>
+    <p>Retrospective literacy experiences (scored domain)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      Think back on your experiences learning to read. Answer based on how you remember things, not how they are now.
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">15</span> When you were first learning to read, how easy or challenging was it for you?</label>
+      <div class="radio-pills" data-name="q15_learn_read" data-scored="literacy">
+        <label class="radio-pill"><input type="radio" name="q15_learn_read" value="5"><span>Very easy</span></label>
+        <label class="radio-pill"><input type="radio" name="q15_learn_read" value="4"><span>Easy</span></label>
+        <label class="radio-pill"><input type="radio" name="q15_learn_read" value="3"><span>About average</span></label>
+        <label class="radio-pill"><input type="radio" name="q15_learn_read" value="2"><span>Challenging</span></label>
+        <label class="radio-pill"><input type="radio" name="q15_learn_read" value="1"><span>Very Challenging</span></label>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">16</span> Compared to your classmates, how would you rate your reading ability growing up?</label>
+      <div class="radio-pills" data-name="q16_compare" data-scored="literacy">
+        <label class="radio-pill"><input type="radio" name="q16_compare" value="5"><span>A lot better</span></label>
+        <label class="radio-pill"><input type="radio" name="q16_compare" value="4"><span>Better</span></label>
+        <label class="radio-pill"><input type="radio" name="q16_compare" value="3"><span>About the same</span></label>
+        <label class="radio-pill"><input type="radio" name="q16_compare" value="2"><span>Worse</span></label>
+        <label class="radio-pill"><input type="radio" name="q16_compare" value="1"><span>A lot worse</span></label>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">17</span> When you were learning to read, how easy or challenging was it to sound out new words?</label>
+      <div class="radio-pills" data-name="q17_sounding" data-scored="literacy">
+        <label class="radio-pill"><input type="radio" name="q17_sounding" value="5"><span>Very easy</span></label>
+        <label class="radio-pill"><input type="radio" name="q17_sounding" value="4"><span>Easy</span></label>
+        <label class="radio-pill"><input type="radio" name="q17_sounding" value="3"><span>About average</span></label>
+        <label class="radio-pill"><input type="radio" name="q17_sounding" value="2"><span>Challenging</span></label>
+        <label class="radio-pill"><input type="radio" name="q17_sounding" value="1"><span>Very Challenging</span></label>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">18</span> Growing up, how often did you feel like spelling came naturally to you?</label>
+      <div class="radio-pills" data-name="q18_spelling" data-scored="literacy">
+        <label class="radio-pill"><input type="radio" name="q18_spelling" value="5"><span>Almost always</span></label>
+        <label class="radio-pill"><input type="radio" name="q18_spelling" value="4"><span>Often</span></label>
+        <label class="radio-pill"><input type="radio" name="q18_spelling" value="3"><span>Sometimes</span></label>
+        <label class="radio-pill"><input type="radio" name="q18_spelling" value="2"><span>Rarely</span></label>
+        <label class="radio-pill"><input type="radio" name="q18_spelling" value="1"><span>Almost never</span></label>
+      </div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">19</span> Compared to your classmates, how would you describe the pace at which you learned to read?</label>
+      <div class="radio-pills" data-name="q19_pace" data-scored="literacy">
+        <label class="radio-pill"><input type="radio" name="q19_pace" value="5"><span>A lot faster</span></label>
+        <label class="radio-pill"><input type="radio" name="q19_pace" value="4"><span>Somewhat faster</span></label>
+        <label class="radio-pill"><input type="radio" name="q19_pace" value="3"><span>About the same</span></label>
+        <label class="radio-pill"><input type="radio" name="q19_pace" value="2"><span>Somewhat slower</span></label>
+        <label class="radio-pill"><input type="radio" name="q19_pace" value="1"><span>A lot slower</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PART 5: SELF-REGULATION                            -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="selfreg">
+    <h2>Part 5 &mdash; Self-Regulation</h2>
+    <p>Self-regulation &amp; executive function (scored domain)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      These questions ask about how you regulate yourself when it comes to schoolwork and learning. Think about a typical school day.
+    </div>
+
+    <!-- Q20 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">20</span> How often do you come to class feeling ready to learn?</label>
+      <div class="radio-pills" data-name="q20_ready" data-scored="selfreg">
+        <label class="radio-pill"><input type="radio" name="q20_ready" value="1"><span>Almost never</span></label>
+        <label class="radio-pill"><input type="radio" name="q20_ready" value="2"><span>Once in a while</span></label>
+        <label class="radio-pill"><input type="radio" name="q20_ready" value="3"><span>Sometimes</span></label>
+        <label class="radio-pill"><input type="radio" name="q20_ready" value="4"><span>A lot of the time</span></label>
+        <label class="radio-pill"><input type="radio" name="q20_ready" value="5"><span>Almost all of the time</span></label>
+      </div>
+    </div>
+
+    <!-- Q21 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">21</span> When you are working on something in class, how focused do you stay?</label>
+      <div class="radio-pills" data-name="q21_focused" data-scored="selfreg">
+        <label class="radio-pill"><input type="radio" name="q21_focused" value="1"><span>Not focused at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q21_focused" value="2"><span>A little focused</span></label>
+        <label class="radio-pill"><input type="radio" name="q21_focused" value="3"><span>Somewhat focused</span></label>
+        <label class="radio-pill"><input type="radio" name="q21_focused" value="4"><span>Very focused</span></label>
+        <label class="radio-pill"><input type="radio" name="q21_focused" value="5"><span>Extremely focused</span></label>
+      </div>
+    </div>
+
+    <!-- Q22 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">22</span> How often do you get started on schoolwork right away without procrastinating?</label>
+      <div class="radio-pills" data-name="q22_procrastinate" data-scored="selfreg">
+        <label class="radio-pill"><input type="radio" name="q22_procrastinate" value="1"><span>Almost never</span></label>
+        <label class="radio-pill"><input type="radio" name="q22_procrastinate" value="2"><span>Once in a while</span></label>
+        <label class="radio-pill"><input type="radio" name="q22_procrastinate" value="3"><span>Sometimes</span></label>
+        <label class="radio-pill"><input type="radio" name="q22_procrastinate" value="4"><span>A lot of the time</span></label>
+        <label class="radio-pill"><input type="radio" name="q22_procrastinate" value="5"><span>Almost all of the time</span></label>
+      </div>
+    </div>
+
+    <!-- Q23 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">23</span> When schoolwork is frustrating, how well can you manage that frustration and keep going?</label>
+      <div class="radio-pills" data-name="q23_frustration" data-scored="selfreg">
+        <label class="radio-pill"><input type="radio" name="q23_frustration" value="1"><span>Not well at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q23_frustration" value="2"><span>A little well</span></label>
+        <label class="radio-pill"><input type="radio" name="q23_frustration" value="3"><span>Somewhat well</span></label>
+        <label class="radio-pill"><input type="radio" name="q23_frustration" value="4"><span>Very well</span></label>
+        <label class="radio-pill"><input type="radio" name="q23_frustration" value="5"><span>Extremely well</span></label>
+      </div>
+    </div>
+
+    <!-- Q24 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">24</span> When you get upset at school, how well can you calm yourself down?</label>
+      <div class="radio-pills" data-name="q24_calm" data-scored="selfreg">
+        <label class="radio-pill"><input type="radio" name="q24_calm" value="1"><span>Not well at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q24_calm" value="2"><span>A little well</span></label>
+        <label class="radio-pill"><input type="radio" name="q24_calm" value="3"><span>Somewhat well</span></label>
+        <label class="radio-pill"><input type="radio" name="q24_calm" value="4"><span>Very well</span></label>
+        <label class="radio-pill"><input type="radio" name="q24_calm" value="5"><span>Extremely well</span></label>
+      </div>
+    </div>
+
+    <!-- Q25 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">25</span> How often do you pause to think before reacting when something goes wrong at school?</label>
+      <div class="radio-pills" data-name="q25_pause" data-scored="selfreg">
+        <label class="radio-pill"><input type="radio" name="q25_pause" value="1"><span>Almost never</span></label>
+        <label class="radio-pill"><input type="radio" name="q25_pause" value="2"><span>Once in a while</span></label>
+        <label class="radio-pill"><input type="radio" name="q25_pause" value="3"><span>Sometimes</span></label>
+        <label class="radio-pill"><input type="radio" name="q25_pause" value="4"><span>A lot of the time</span></label>
+        <label class="radio-pill"><input type="radio" name="q25_pause" value="5"><span>Almost all of the time</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- PART 6: IDENTITY AS A LEARNER                      -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="identity">
+    <h2>Part 6 &mdash; Identity as a Learner</h2>
+    <p>Self-concept &amp; academic identity (scored domain)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      These questions are about how you think and feel about yourself as a learner. There are no right or wrong answers.
+    </div>
+
+    <!-- Q26 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">26</span> How confident are you that you can learn new things at school?</label>
+      <div class="radio-pills" data-name="q26_confidence" data-scored="identity">
+        <label class="radio-pill"><input type="radio" name="q26_confidence" value="1"><span>Not at all confident</span></label>
+        <label class="radio-pill"><input type="radio" name="q26_confidence" value="2"><span>A little confident</span></label>
+        <label class="radio-pill"><input type="radio" name="q26_confidence" value="3"><span>Somewhat confident</span></label>
+        <label class="radio-pill"><input type="radio" name="q26_confidence" value="4"><span>Very confident</span></label>
+        <label class="radio-pill"><input type="radio" name="q26_confidence" value="5"><span>Extremely confident</span></label>
+      </div>
+    </div>
+
+    <!-- Q27 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">27</span> When something is hard to learn, how sure are you that you can figure it out?</label>
+      <div class="radio-pills" data-name="q27_figure_out" data-scored="identity">
+        <label class="radio-pill"><input type="radio" name="q27_figure_out" value="1"><span>Not at all sure</span></label>
+        <label class="radio-pill"><input type="radio" name="q27_figure_out" value="2"><span>A little sure</span></label>
+        <label class="radio-pill"><input type="radio" name="q27_figure_out" value="3"><span>Somewhat sure</span></label>
+        <label class="radio-pill"><input type="radio" name="q27_figure_out" value="4"><span>Very sure</span></label>
+        <label class="radio-pill"><input type="radio" name="q27_figure_out" value="5"><span>Extremely sure</span></label>
+      </div>
+    </div>
+
+    <!-- Q28 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">28</span> How much do you believe that your effort helps you improve at school?</label>
+      <div class="radio-pills" data-name="q28_effort" data-scored="identity">
+        <label class="radio-pill"><input type="radio" name="q28_effort" value="1"><span>Not at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q28_effort" value="2"><span>A little bit</span></label>
+        <label class="radio-pill"><input type="radio" name="q28_effort" value="3"><span>Somewhat</span></label>
+        <label class="radio-pill"><input type="radio" name="q28_effort" value="4"><span>A lot</span></label>
+        <label class="radio-pill"><input type="radio" name="q28_effort" value="5"><span>A tremendous amount</span></label>
+      </div>
+    </div>
+
+    <!-- Q29 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">29</span> Over the past year, how much do you feel you have improved as a learner?</label>
+      <div class="radio-pills" data-name="q29_improving" data-scored="identity">
+        <label class="radio-pill"><input type="radio" name="q29_improving" value="1"><span>Not at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q29_improving" value="2"><span>A little bit</span></label>
+        <label class="radio-pill"><input type="radio" name="q29_improving" value="3"><span>Somewhat</span></label>
+        <label class="radio-pill"><input type="radio" name="q29_improving" value="4"><span>Quite a bit</span></label>
+        <label class="radio-pill"><input type="radio" name="q29_improving" value="5"><span>A tremendous amount</span></label>
+      </div>
+    </div>
+
+    <!-- Q30 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">30</span> How well do the adults at your school understand your strengths as a learner?</label>
+      <div class="radio-pills" data-name="q30_adults" data-scored="identity">
+        <label class="radio-pill"><input type="radio" name="q30_adults" value="1"><span>Do not understand at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q30_adults" value="2"><span>Understand a little</span></label>
+        <label class="radio-pill"><input type="radio" name="q30_adults" value="3"><span>Understand somewhat</span></label>
+        <label class="radio-pill"><input type="radio" name="q30_adults" value="4"><span>Understand mostly</span></label>
+        <label class="radio-pill"><input type="radio" name="q30_adults" value="5"><span>Completely understand</span></label>
+      </div>
+    </div>
+
+    <!-- Q31 -->
+    <div class="q-item">
+      <label class="q-label"><span class="q-num">31</span> How much do you feel like you belong at your school?</label>
+      <div class="radio-pills" data-name="q31_belonging" data-scored="identity">
+        <label class="radio-pill"><input type="radio" name="q31_belonging" value="1"><span>Do not belong at all</span></label>
+        <label class="radio-pill"><input type="radio" name="q31_belonging" value="2"><span>Belong a little bit</span></label>
+        <label class="radio-pill"><input type="radio" name="q31_belonging" value="3"><span>Belong somewhat</span></label>
+        <label class="radio-pill"><input type="radio" name="q31_belonging" value="4"><span>Mostly belong</span></label>
+        <label class="radio-pill"><input type="radio" name="q31_belonging" value="5"><span>Completely belong</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- OPEN-ENDED QUESTIONS                               -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="voice">
+    <h2>Your Voice</h2>
+    <p>Open-ended reflections (not scored)</p>
+  </div>
+
+  <div class="card">
+    <div class="callout info" style="margin-bottom:18px">
+      We want to hear from you in your own words. Write as much or as little as you like.
+    </div>
+
+    <!-- Q32 -->
+    <div class="q-item">
+      <label class="q-label" for="q32_strengths"><span class="q-num">32</span> What is something you are good at that you wish your teachers knew about?</label>
+      <textarea id="q32_strengths" name="q32_strengths" placeholder="Write your answer here..."></textarea>
+    </div>
+
+    <!-- Q33 -->
+    <div class="q-item">
+      <label class="q-label" for="q33_understood"><span class="q-num">33</span> Is there anything about your school experience that you wish adults or teachers understood better?</label>
+      <textarea id="q33_understood" name="q33_understood" placeholder="Write your answer here..."></textarea>
+    </div>
+
+    <!-- Q34 -->
+    <div class="q-item">
+      <label class="q-label" for="q34_change"><span class="q-num">34</span> If you could change one thing about how reading is taught at your school, what would it be?</label>
+      <textarea id="q34_change" name="q34_change" placeholder="Write your answer here..."></textarea>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- SCORE SUMMARY DASHBOARD                            -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  <div class="section-head" data-color="scores">
+    <h2>Score Summary</h2>
+    <p>Auto-calculated domain scores aligned to the Literacy Across the Lifespan framework</p>
+  </div>
+
+  <div class="score-card" id="scoreDashboard">
+    <div class="score-heading">Domain Scores</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px">All five framework domains scored on a risk/resilience continuum. Higher % = greater resilience.</div>
+
+    <!-- Genetic Predisposition -->
+    <div class="score-row">
+      <div class="score-domain" style="color:var(--clr-genetic)">Genetic Predisposition</div>
+      <div class="score-raw" id="geneticRaw">-- / 6</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="geneticBar" style="background:var(--clr-genetic);width:0%"></div>
+      </div>
+      <div class="score-pct" id="geneticPct" style="color:var(--clr-genetic)">--%</div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:-8px;margin-bottom:10px">Risk index: Q6 (0-2) + Q6b (0-2) + Q6c (0-2). Higher = fewer risk factors.</div>
+
+    <!-- Environment (FAS-III) -->
+    <div class="score-row">
+      <div class="score-domain" style="color:var(--clr-environ)">Environment</div>
+      <div class="score-raw" id="envRaw">-- / 13</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="envBar" style="background:var(--clr-environ);width:0%"></div>
+      </div>
+      <div class="score-pct" id="envPct" style="color:var(--clr-environ)">--%</div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:-8px;margin-bottom:10px">FAS-III (Q7-12). <span id="fasCategory" style="font-weight:600"></span></div>
+
+    <!-- Literacy -->
+    <div class="score-row">
+      <div class="score-domain" style="color:var(--clr-literacy)">Literacy</div>
+      <div class="score-raw" id="literacyRaw">-- / 25</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="literacyBar" style="background:var(--clr-literacy);width:0%"></div>
+      </div>
+      <div class="score-pct" id="literacyPct" style="color:var(--clr-literacy)">--%</div>
+    </div>
+
+    <!-- Self-Regulation -->
+    <div class="score-row">
+      <div class="score-domain" style="color:var(--clr-selfreg)">Self-Regulation</div>
+      <div class="score-raw" id="selfregRaw">-- / 30</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="selfregBar" style="background:var(--clr-selfreg);width:0%"></div>
+      </div>
+      <div class="score-pct" id="selfregPct" style="color:var(--clr-selfreg)">--%</div>
+    </div>
+
+    <!-- Identity as a Learner -->
+    <div class="score-row">
+      <div class="score-domain" style="color:var(--clr-identity)">Identity as a Learner</div>
+      <div class="score-raw" id="identityRaw">-- / 30</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="identityBar" style="background:var(--clr-identity);width:0%"></div>
+      </div>
+      <div class="score-pct" id="identityPct" style="color:var(--clr-identity)">--%</div>
+    </div>
+
+    <hr class="score-divider">
+
+    <!-- Overall -->
+    <div class="score-row" style="margin-bottom:8px">
+      <div class="score-domain" style="color:var(--tealDeep);font-size:14px;font-weight:700">Overall DALE Score</div>
+      <div class="score-raw" id="overallRaw" style="font-weight:600">--</div>
+      <div class="score-bar-wrap" style="height:24px;border-radius:12px">
+        <div class="score-bar-fill" id="overallBar" style="background:var(--tealDeep);width:0%;border-radius:12px"></div>
+      </div>
+      <div class="score-pct" id="overallPct" style="color:var(--tealDeep);font-size:16px">--%</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted)">Composite = mean of all 5 domain percentages</div>
+
+    <hr class="score-divider">
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-teal" onclick="exportJSON()">Export JSON</button>
+      <button class="btn btn-ghost" onclick="generateReport()">Generate Report</button>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer-text">
+    <strong>Confidential</strong> | DALE Pilot Survey v0.1<br>
+    Rachel Terra Norton, MS, CCC-SLP | rachelslp.org<br>
+    <a href="DALE_Development_Guide.html" style="color:var(--teal);font-size:11.5px">View Development Guide &amp; References</a>
+  </div>
+
+</div><!-- /.layout -->
+
+<script>
+// ─── Autosave Key ───
+const STORAGE_KEY = 'dale_survey_v01';
+
+// ─── Item metadata for report generation ───
+const LITERACY_ITEMS = [
+  { name: 'q15_learn_read', text: 'Learning to read: ease/challenge', options: {5:'Very easy',4:'Easy',3:'About average',2:'Challenging',1:'Very Challenging'} },
+  { name: 'q16_compare', text: 'Reading ability vs classmates', options: {5:'A lot better',4:'Better',3:'About the same',2:'Worse',1:'A lot worse'} },
+  { name: 'q17_sounding', text: 'Sounding out new words', options: {5:'Very easy',4:'Easy',3:'About average',2:'Challenging',1:'Very Challenging'} },
+  { name: 'q18_spelling', text: 'Spelling came naturally', options: {5:'Almost always',4:'Often',3:'Sometimes',2:'Rarely',1:'Almost never'} },
+  { name: 'q19_pace', text: 'Pace of learning to read', options: {5:'A lot faster',4:'Somewhat faster',3:'About the same',2:'Somewhat slower',1:'A lot slower'} }
+];
+const SELFREG_ITEMS = [
+  { name: 'q20_ready', text: 'Feeling ready to learn', options: {1:'Almost never',2:'Once in a while',3:'Sometimes',4:'A lot of the time',5:'Almost all of the time'} },
+  { name: 'q21_focused', text: 'Staying focused in class', options: {1:'Not focused at all',2:'A little focused',3:'Somewhat focused',4:'Very focused',5:'Extremely focused'} },
+  { name: 'q22_procrastinate', text: 'Starting work without procrastinating', options: {1:'Almost never',2:'Once in a while',3:'Sometimes',4:'A lot of the time',5:'Almost all of the time'} },
+  { name: 'q23_frustration', text: 'Managing frustration', options: {1:'Not well at all',2:'A little well',3:'Somewhat well',4:'Very well',5:'Extremely well'} },
+  { name: 'q24_calm', text: 'Calming down when upset', options: {1:'Not well at all',2:'A little well',3:'Somewhat well',4:'Very well',5:'Extremely well'} },
+  { name: 'q25_pause', text: 'Pausing before reacting', options: {1:'Almost never',2:'Once in a while',3:'Sometimes',4:'A lot of the time',5:'Almost all of the time'} }
+];
+const IDENTITY_ITEMS = [
+  { name: 'q26_confidence', text: 'Confidence in learning new things', options: {1:'Not at all confident',2:'A little confident',3:'Somewhat confident',4:'Very confident',5:'Extremely confident'} },
+  { name: 'q27_figure_out', text: 'Figuring out hard material', options: {1:'Not at all sure',2:'A little sure',3:'Somewhat sure',4:'Very sure',5:'Extremely sure'} },
+  { name: 'q28_effort', text: 'Belief that effort helps', options: {1:'Not at all',2:'A little bit',3:'Somewhat',4:'A lot',5:'A tremendous amount'} },
+  { name: 'q29_improving', text: 'Improvement as a learner', options: {1:'Not at all',2:'A little bit',3:'Somewhat',4:'Quite a bit',5:'A tremendous amount'} },
+  { name: 'q30_adults', text: 'Adults understand strengths', options: {1:'Do not understand at all',2:'Understand a little',3:'Understand somewhat',4:'Understand mostly',5:'Completely understand'} },
+  { name: 'q31_belonging', text: 'Belonging at school', options: {1:'Do not belong at all',2:'Belong a little bit',3:'Belong somewhat',4:'Mostly belong',5:'Completely belong'} }
+];
+
+const FAS_ITEMS = [
+  { name: 'q7_car', text: 'Car ownership', labels: {0:'No',1:'Yes, one',2:'Yes, two or more'} },
+  { name: 'q8_bedroom', text: 'Own bedroom', labels: {0:'No',1:'Yes',missing:'Prefer not to say'} },
+  { name: 'q9_computers', text: 'Computers owned', labels: {0:'None',1:'One',2:'Two',3:'More than two'} },
+  { name: 'q10_bathrooms', text: 'Bathrooms', labels: {0:'None',1:'One',2:'Two',3:'More than two'} },
+  { name: 'q11_dishwasher', text: 'Dishwasher', labels: {0:'No',1:'Yes',missing:'Prefer not to say'} },
+  { name: 'q12_holidays', text: 'Holidays/year', labels: {0:'Not at all',1:'Once',2:'Twice',3:'More than two times'} }
+];
+
+// ─── Conditional "Other" field visibility ───
+function setupConditionalFields() {
+  document.querySelectorAll('input[name="q3_gender"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('q3_self_wrap').style.display =
+        document.getElementById('q3_self_radio').checked ? 'block' : 'none';
+    });
+  });
+  document.getElementById('q4_other_cb').addEventListener('change', function() {
+    document.getElementById('q4_other_wrap').style.display = this.checked ? 'block' : 'none';
+  });
+  document.querySelectorAll('input[name="q5_school"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('q5_other_wrap').style.display =
+        document.getElementById('q5_other_radio').checked ? 'block' : 'none';
+    });
+  });
+}
+
+// ─── Scoring Logic ───
+function getRadioValue(name) {
+  const checked = document.querySelector('input[name="'+name+'"]:checked');
+  return checked ? checked.value : null;
+}
+
+function getNumericRadio(name) {
+  const val = getRadioValue(name);
+  if (val === null || val === 'missing') return null;
+  const n = parseInt(val, 10);
+  return isNaN(n) ? null : n;
+}
+
+function calcFAS() {
+  const items = ['q7_car','q8_bedroom','q9_computers','q10_bathrooms','q11_dishwasher','q12_holidays'];
+  let sum = 0, answered = 0;
+  items.forEach(name => {
+    const v = getNumericRadio(name);
+    if (v !== null) { sum += v; answered++; }
+  });
+  return { sum, answered, total: 6 };
+}
+
+function fasCategory(sum) {
+  if (sum <= 3) return { label: 'Low', cls: 'fas-low' };
+  if (sum <= 6) return { label: 'Medium', cls: 'fas-medium' };
+  if (sum <= 9) return { label: 'High', cls: 'fas-high' };
+  return { label: 'Very High', cls: 'fas-vhigh' };
+}
+
+function calcDomain(names) {
+  let sum = 0, answered = 0;
+  names.forEach(name => {
+    const v = getNumericRadio(name);
+    if (v !== null) { sum += v; answered++; }
+  });
+  return { sum, answered, total: names.length };
+}
+
+function calcGenetic() {
+  let sum = 0, answered = 0;
+  const dyslexia = getRadioValue('q6_dyslexia');
+  if (dyslexia !== null) {
+    answered++;
+    if (dyslexia === 'No') sum += 2;
+    else if (dyslexia === "I'm not sure") sum += 1;
+  }
+  const family = getRadioValue('q6b_family_reading');
+  if (family !== null && family !== 'Prefer not to say') {
+    answered++;
+    if (family === 'No') sum += 2;
+    else if (family === "I'm not sure") sum += 1;
+  }
+  const diags = [];
+  document.querySelectorAll('input[name="q6c_diagnoses"]:checked').forEach(cb => { diags.push(cb.value); });
+  const actualDiags = diags.filter(d => d !== 'None of the above' && d !== "I'm not sure" && d !== 'Prefer not to say');
+  if (diags.length > 0 && !diags.includes('Prefer not to say')) {
+    answered++;
+    if (diags.includes('None of the above')) sum += 2;
+    else if (diags.includes("I'm not sure")) sum += 1;
+    else if (actualDiags.length === 1) sum += 1;
+  }
+  return { sum, answered, total: 3, max: 6 };
+}
+
+function updateScores() {
+  // Genetic Predisposition (scored risk index)
+  const genetic = calcGenetic();
+  const geneticPct = genetic.answered > 0 ? Math.round((genetic.sum / 6) * 100) : null;
+  document.getElementById('geneticRaw').textContent = genetic.answered > 0 ? genetic.sum + ' / 6' : '-- / 6';
+  document.getElementById('geneticBar').style.width = geneticPct !== null ? geneticPct + '%' : '0%';
+  document.getElementById('geneticPct').textContent = geneticPct !== null ? geneticPct + '%' : '--%';
+
+  // Environment (FAS-III)
+  const fas = calcFAS();
+  const fasCat = document.getElementById('fasCategory');
+  const envPct = fas.answered > 0 ? Math.round((fas.sum / 13) * 100) : null;
+  if (fas.answered > 0) {
+    const cat = fasCategory(fas.sum);
+    fasCat.textContent = cat.label;
+  } else {
+    fasCat.textContent = '';
+  }
+  document.getElementById('envRaw').textContent = fas.answered > 0 ? fas.sum + ' / 13' : '-- / 13';
+  document.getElementById('envBar').style.width = envPct !== null ? envPct + '%' : '0%';
+  document.getElementById('envPct').textContent = envPct !== null ? envPct + '%' : '--%';
+
+  // Literacy (Q15-19)
+  const literacy = calcDomain(['q15_learn_read','q16_compare','q17_sounding','q18_spelling','q19_pace']);
+  const literacyPct = literacy.answered > 0 ? Math.round((literacy.sum / 25) * 100) : null;
+  document.getElementById('literacyRaw').textContent = literacy.answered > 0 ? literacy.sum + ' / 25' : '-- / 25';
+  document.getElementById('literacyBar').style.width = literacyPct !== null ? literacyPct + '%' : '0%';
+  document.getElementById('literacyPct').textContent = literacyPct !== null ? literacyPct + '%' : '--%';
+
+  // Self-Regulation (Q20-25)
+  const selfreg = calcDomain(['q20_ready','q21_focused','q22_procrastinate','q23_frustration','q24_calm','q25_pause']);
+  const selfregPct = selfreg.answered > 0 ? Math.round((selfreg.sum / 30) * 100) : null;
+  document.getElementById('selfregRaw').textContent = selfreg.answered > 0 ? selfreg.sum + ' / 30' : '-- / 30';
+  document.getElementById('selfregBar').style.width = selfregPct !== null ? selfregPct + '%' : '0%';
+  document.getElementById('selfregPct').textContent = selfregPct !== null ? selfregPct + '%' : '--%';
+
+  // Identity as a Learner (Q26-31)
+  const identity = calcDomain(['q26_confidence','q27_figure_out','q28_effort','q29_improving','q30_adults','q31_belonging']);
+  const identityPct = identity.answered > 0 ? Math.round((identity.sum / 30) * 100) : null;
+  document.getElementById('identityRaw').textContent = identity.answered > 0 ? identity.sum + ' / 30' : '-- / 30';
+  document.getElementById('identityBar').style.width = identityPct !== null ? identityPct + '%' : '0%';
+  document.getElementById('identityPct').textContent = identityPct !== null ? identityPct + '%' : '--%';
+
+  // Overall (5 domains)
+  const pcts = [geneticPct, envPct, literacyPct, selfregPct, identityPct].filter(p => p !== null);
+  if (pcts.length > 0) {
+    const overall = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+    document.getElementById('overallRaw').textContent = pcts.length + '/5 domains';
+    document.getElementById('overallBar').style.width = overall + '%';
+    document.getElementById('overallPct').textContent = overall + '%';
+  } else {
+    document.getElementById('overallRaw').textContent = '--';
+    document.getElementById('overallBar').style.width = '0%';
+    document.getElementById('overallPct').textContent = '--%';
+  }
+}
+
+// ─── Progress Bar ───
+function updateProgress() {
+  const radioGroups = new Set();
+  document.querySelectorAll('input[type="radio"]').forEach(r => radioGroups.add(r.name));
+  let answeredRadio = 0;
+  radioGroups.forEach(name => {
+    if (document.querySelector('input[name="'+name+'"]:checked')) answeredRadio++;
+  });
+  const textareas = document.querySelectorAll('textarea');
+  let answeredText = 0;
+  textareas.forEach(ta => { if (ta.value.trim()) answeredText++; });
+  const total = radioGroups.size + textareas.length;
+  const answered = answeredRadio + answeredText;
+  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// ─── Autosave ───
+function collectAllData() {
+  const data = {};
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r => {
+    data[r.name] = r.value;
+  });
+  const raceVals = [];
+  document.querySelectorAll('input[name="q4_race"]:checked').forEach(cb => {
+    raceVals.push(cb.value);
+  });
+  data.q4_race = raceVals;
+  const diagVals = [];
+  document.querySelectorAll('input[name="q6c_diagnoses"]:checked').forEach(cb => {
+    diagVals.push(cb.value);
+  });
+  data.q6c_diagnoses = diagVals;
+  ['q3_self_text','q4_other_text','q5_other_text','q32_strengths','q33_understood','q34_change'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  return data;
+}
+
+function saveToStorage() {
+  try {
+    const data = collectAllData();
+    data._timestamp = new Date().toISOString();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const badge = document.getElementById('autosaveBadge');
+    badge.innerHTML = '<span class="dot" style="background:#4db8b8"></span>Saved';
+    setTimeout(() => { badge.innerHTML = '<span class="dot"></span>Autosaved'; }, 1500);
+  } catch(e) {}
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(key => {
+      if (key.startsWith('q') && !key.startsWith('q4_race') && !key.startsWith('q6c_diagnoses') && !key.endsWith('_text') && key !== '_timestamp') {
+        const radio = document.querySelector('input[name="'+key+'"][value="'+data[key]+'"]');
+        if (radio) radio.checked = true;
+      }
+    });
+    if (data.q4_race && Array.isArray(data.q4_race)) {
+      data.q4_race.forEach(val => {
+        const cb = document.querySelector('input[name="q4_race"][value="'+val+'"]');
+        if (cb) cb.checked = true;
+      });
+    }
+    if (data.q6c_diagnoses && Array.isArray(data.q6c_diagnoses)) {
+      data.q6c_diagnoses.forEach(val => {
+        const cb = document.querySelector('input[name="q6c_diagnoses"][value="'+val+'"]');
+        if (cb) cb.checked = true;
+      });
+    }
+    ['q3_self_text','q4_other_text','q5_other_text','q32_strengths','q33_understood','q34_change'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && data[id]) el.value = data[id];
+    });
+    if (data.q3_gender === 'Self-describe') document.getElementById('q3_self_wrap').style.display = 'block';
+    if (data.q4_race && data.q4_race.includes('Another')) document.getElementById('q4_other_wrap').style.display = 'block';
+    if (data.q5_school === 'Other') document.getElementById('q5_other_wrap').style.display = 'block';
+  } catch(e) {}
+}
+
+// ─── Clear Form ───
+function clearForm() {
+  if (!confirm('Clear all responses? This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+  ['q3_self_text','q4_other_text','q5_other_text','q32_strengths','q33_understood','q34_change'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  ['q3_self_wrap','q4_other_wrap','q5_other_wrap'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  updateProgress();
+  updateScores();
+}
+
+// ─── Export JSON ───
+function exportJSON() {
+  const data = collectAllData();
+  const fas = calcFAS();
+  data._scores = {
+    fas_sum: fas.sum,
+    fas_answered: fas.answered,
+    environment_pct: fas.answered > 0 ? Math.round((fas.sum / 13) * 100) : null,
+    literacy: calcDomain(['q15_learn_read','q16_compare','q17_sounding','q18_spelling','q19_pace']),
+    self_regulation: calcDomain(['q20_ready','q21_focused','q22_procrastinate','q23_frustration','q24_calm','q25_pause']),
+    identity_as_a_learner: calcDomain(['q26_confidence','q27_figure_out','q28_effort','q29_improving','q30_adults','q31_belonging']),
+  };
+  data._scores.literacy.pct = data._scores.literacy.answered > 0 ? Math.round((data._scores.literacy.sum / 25) * 100) : null;
+  data._scores.self_regulation.pct = data._scores.self_regulation.answered > 0 ? Math.round((data._scores.self_regulation.sum / 30) * 100) : null;
+  data._scores.identity_as_a_learner.pct = data._scores.identity_as_a_learner.answered > 0 ? Math.round((data._scores.identity_as_a_learner.sum / 30) * 100) : null;
+  const gp = calcGenetic();
+  data._scores.genetic_predisposition = {
+    sum: gp.sum,
+    answered: gp.answered,
+    max: 6,
+    pct: gp.answered > 0 ? Math.round((gp.sum / 6) * 100) : null,
+    dyslexia: data.q6_dyslexia || null,
+    family_history: data.q6b_family_reading || null,
+    diagnoses: data.q6c_diagnoses || []
+  };
+  const pcts = [data._scores.genetic_predisposition.pct, data._scores.environment_pct, data._scores.literacy.pct, data._scores.self_regulation.pct, data._scores.identity_as_a_learner.pct].filter(p => p !== null);
+  data._scores.overall_pct = pcts.length > 0 ? Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) : null;
+  data._exportedAt = new Date().toISOString();
+  data._surveyVersion = 'DALE_v0.1';
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'DALE_v01_responses_' + new Date().toISOString().slice(0,10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ─── Tier helpers ───
+function tierColor(pct) {
+  if (pct < 40) return { bg: '#fdf0ef', fill: '#a63d3d', label: 'At Risk — Target for Intervention', cls: 'rpt-badge-red' };
+  if (pct < 60) return { bg: '#fefadd', fill: '#C6B531', label: 'Developing — Monitor', cls: 'rpt-badge-gold' };
+  if (pct < 80) return { bg: '#e8edf3', fill: '#3D5076', label: 'Moderate Resilience', cls: 'rpt-badge-teal' };
+  return { bg: '#ecf2e4', fill: '#3d6d18', label: 'Strong Resilience', cls: 'rpt-badge-green' };
+}
+
+function fasBadgeHTML(sum) {
+  const cat = fasCategory(sum);
+  const colors = {
+    'fas-low': 'background:#fdf0ef;color:#a63d3d',
+    'fas-medium': 'background:#fefadd;color:#856404',
+    'fas-high': 'background:#ecf2e4;color:#3d6d18',
+    'fas-vhigh': 'background:#e8edf3;color:#002051'
+  };
+  return '<span style="display:inline-block;padding:3px 12px;border-radius:12px;font-size:12px;font-weight:600;' + colors[cat.cls] + '">' + cat.label + '</span>';
+}
+
+// ─── Generate Report ───
+function generateReport() {
+  const d = collectAllData();
+  const fas = calcFAS();
+  const literacy = calcDomain(['q15_learn_read','q16_compare','q17_sounding','q18_spelling','q19_pace']);
+  const selfreg = calcDomain(['q20_ready','q21_focused','q22_procrastinate','q23_frustration','q24_calm','q25_pause']);
+  const identity = calcDomain(['q26_confidence','q27_figure_out','q28_effort','q29_improving','q30_adults','q31_belonging']);
+
+  const genetic = calcGenetic();
+  const geneticPct = genetic.answered > 0 ? Math.round((genetic.sum / 6) * 100) : null;
+  const envPct = fas.answered > 0 ? Math.round((fas.sum / 13) * 100) : null;
+  const literacyPct = literacy.answered > 0 ? Math.round((literacy.sum / 25) * 100) : null;
+  const selfregPct = selfreg.answered > 0 ? Math.round((selfreg.sum / 30) * 100) : null;
+  const identityPct = identity.answered > 0 ? Math.round((identity.sum / 30) * 100) : null;
+  const domPcts = [geneticPct, envPct, literacyPct, selfregPct, identityPct].filter(p => p !== null);
+  const overallPct = domPcts.length > 0 ? Math.round(domPcts.reduce((a,b) => a+b, 0) / domPcts.length) : null;
+
+  // Demographics
+  const age = d.q1_age || 'Not provided';
+  const grade = d.q2_grade || 'Not provided';
+  let gender = d.q3_gender || 'Not provided';
+  if (gender === 'Self-describe' && d.q3_self_text) gender = d.q3_self_text;
+  let race = (d.q4_race && d.q4_race.length) ? d.q4_race.join(', ') : 'Not provided';
+  if (d.q4_race && d.q4_race.includes('Another') && d.q4_other_text) race = race.replace('Another', d.q4_other_text);
+  let school = d.q5_school || 'Not provided';
+  if (school === 'Other' && d.q5_other_text) school = d.q5_other_text;
+
+  // Genetic predisposition
+  const dyslexia = d.q6_dyslexia || 'Not provided';
+  const familyHistory = d.q6b_family_reading || 'Not provided';
+  const diagnoses = (d.q6c_diagnoses && d.q6c_diagnoses.length) ? d.q6c_diagnoses.join(', ') : 'Not provided';
+
+  // Build domain table HTML
+  function domainTable(items, maxPer) {
+    let rows = '';
+    let sum = 0, count = 0;
+    items.forEach(item => {
+      const val = getRadioValue(item.name);
+      const num = getNumericRadio(item.name);
+      const resp = num !== null ? (item.options[num] || val) : '--';
+      const score = num !== null ? num : '--';
+      if (num !== null) { sum += num; count++; }
+      rows += '<tr><td style="font-weight:600;color:#002051">' + item.text + '</td><td>' + resp + '</td><td style="text-align:center;font-weight:600">' + score + '</td></tr>';
+    });
+    const max = items.length * 5;
+    const pct = count > 0 ? Math.round((sum / max) * 100) : null;
+    const tier = pct !== null ? tierColor(pct) : null;
+    let html = '<table class="rpt-table"><tr><th>Item</th><th>Response</th><th style="text-align:center;width:60px">Score</th></tr>' + rows + '</table>';
+    html += '<div style="display:flex;align-items:center;gap:12px;margin:6px 0 14px">';
+    html += '<span style="font-size:13px;font-weight:600;color:#002051">' + sum + ' / ' + max + '</span>';
+    if (pct !== null) {
+      html += '<div class="rpt-bar-wrap" style="flex:1"><div class="rpt-bar-fill" style="width:'+pct+'%;background:'+tier.fill+'"></div></div>';
+      html += '<span class="rpt-badge '+tier.cls+'">' + pct + '% &mdash; ' + tier.label + '</span>';
+    } else {
+      html += '<span style="font-size:13px;color:#5a6a78">No items answered</span>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  // FAS table
+  let fasRows = '';
+  let fasSum = 0;
+  FAS_ITEMS.forEach(item => {
+    const val = getRadioValue(item.name);
+    const num = getNumericRadio(item.name);
+    const resp = val !== null ? (item.labels[val] || val) : '--';
+    const pts = num !== null ? num : (val === 'missing' ? 'N/A' : '--');
+    if (num !== null) fasSum += num;
+    fasRows += '<tr><td style="font-weight:600;color:#002051">' + item.text + '</td><td>' + resp + '</td><td style="text-align:center;font-weight:600">' + pts + '</td></tr>';
+  });
+  const fasTotal = fas.sum;
+  const fasCatObj = fasCategory(fasTotal);
+  fasRows += '<tr style="background:var(--tealFaint)"><td style="font-weight:700;color:#002051" colspan="2">FAS-III Total</td><td style="text-align:center;font-weight:700;font-size:15px">' + fasTotal + ' / 13</td></tr>';
+
+  // Educational opportunity
+  const discipline = d.q13_discipline || 'Not provided';
+  const sped = d.q14_sped || 'Not provided';
+
+  // Open-ended
+  const q32 = d.q32_strengths || '';
+  const q33 = d.q33_understood || '';
+  const q34 = d.q34_change || '';
+
+  // Composite visualization
+  let compositeHTML = '';
+  if (overallPct !== null) {
+    const ct = tierColor(overallPct);
+    compositeHTML = '<div style="display:flex;align-items:center;gap:14px;margin:8px 0">';
+    compositeHTML += '<span style="font-size:28px;font-weight:700;color:'+ct.fill+'">' + overallPct + '%</span>';
+    compositeHTML += '<div class="rpt-composite-bar" style="flex:1"><div class="rpt-composite-fill" style="width:'+overallPct+'%;background:'+ct.fill+'"></div></div>';
+    compositeHTML += '<span class="rpt-badge '+ct.cls+'" style="font-size:14px;padding:5px 16px">' + ct.label + '</span>';
+    compositeHTML += '</div>';
+    compositeHTML += '<div style="font-size:12px;color:#5a6a78;margin-top:4px">Composite = mean of all 5 domain percentages (Genetic Predisposition + Environment + Literacy + Self-Regulation + Identity as a Learner). At Risk (0-39%) | Developing (40-59%) | Moderate Resilience (60-79%) | Strong Resilience (80-100%)</div>';
+  } else {
+    compositeHTML = '<div style="font-size:13px;color:#5a6a78">Not enough data to compute composite score.</div>';
+  }
+
+  // Assemble report
+  let html = '';
+  html += '<div class="rpt-header"><h1>DALE &mdash; Survey Results Summary</h1><div class="rpt-sub">Developmental Adolescent Literacy Experiences &middot; Pilot Survey v0.1 &middot; Confidential</div></div>';
+
+  // I. Respondent Profile
+  html += '<div class="rpt-h2">I. Respondent Profile</div>';
+  html += '<table class="rpt-info-table"><tr><td><strong>Age</strong></td><td>' + age + '</td><td><strong>Grade</strong></td><td>' + grade + '</td></tr>';
+  html += '<tr><td><strong>Gender</strong></td><td>' + gender + '</td><td><strong>Race/Ethnicity</strong></td><td style="white-space:normal">' + race + '</td></tr>';
+  html += '<tr><td><strong>School Type</strong></td><td style="white-space:normal" colspan="3">' + school + '</td></tr></table>';
+
+  // II. Genetic Predisposition
+  html += '<div class="rpt-h2">II. Genetic Predisposition</div>';
+  html += '<div class="rpt-explainer">Developmental and neurological context factors that may influence literacy outcomes. Scored as a risk index (0&ndash;6); higher scores indicate fewer risk factors.</div>';
+  html += '<table class="rpt-info-table"><tr><td><strong>Dyslexia/Reading Disability</strong></td><td>' + dyslexia + '</td></tr>';
+  html += '<tr><td><strong>Family History of Reading Difficulties</strong></td><td>' + familyHistory + '</td></tr>';
+  html += '<tr><td><strong>Other Diagnoses</strong></td><td style="white-space:normal">' + diagnoses + '</td></tr></table>';
+  if (geneticPct !== null) {
+    const genTier = tierColor(geneticPct);
+    html += '<div style="display:flex;align-items:center;gap:12px;margin:6px 0 14px">';
+    html += '<span style="font-size:13px;font-weight:600;color:#002051">Risk Index: ' + genetic.sum + ' / 6</span>';
+    html += '<div class="rpt-bar-wrap" style="flex:1"><div class="rpt-bar-fill" style="width:'+geneticPct+'%;background:'+genTier.fill+'"></div></div>';
+    html += '<span class="rpt-badge '+genTier.cls+'">' + geneticPct + '% &mdash; ' + genTier.label + '</span>';
+    html += '</div>';
+  }
+
+  // III. Environment
+  html += '<div class="rpt-h2">III. Environment</div>';
+  html += '<div class="rpt-h3">FAS-III Family Affluence Scale</div>';
+  html += '<table class="rpt-table"><tr><th>Item</th><th>Response</th><th style="text-align:center;width:70px">Points</th></tr>' + fasRows + '</table>';
+  html += '<div style="margin:6px 0 8px;display:flex;align-items:center;gap:10px"><span style="font-size:13px;font-weight:600;color:#002051">Category:</span> ' + fasBadgeHTML(fasTotal) + '</div>';
+  if (envPct !== null) {
+    const envTier = tierColor(envPct);
+    html += '<div style="display:flex;align-items:center;gap:12px;margin:6px 0 14px">';
+    html += '<span style="font-size:13px;font-weight:600;color:#002051">Environment Domain:</span>';
+    html += '<div class="rpt-bar-wrap" style="flex:1"><div class="rpt-bar-fill" style="width:'+envPct+'%;background:'+envTier.fill+'"></div></div>';
+    html += '<span class="rpt-badge '+envTier.cls+'">' + envPct + '% &mdash; ' + envTier.label + '</span>';
+    html += '</div>';
+  }
+
+  html += '<div class="rpt-h3">Educational Opportunity</div>';
+  html += '<table class="rpt-info-table"><tr><td><strong>Discipline History</strong></td><td>' + discipline + '</td></tr>';
+  html += '<tr><td><strong>Special Education Services</strong></td><td>' + sped + '</td></tr></table>';
+
+  // IV. Domain Scores
+  html += '<div class="rpt-h2">IV. Domain Scores</div>';
+  html += '<div class="rpt-explainer">The DALE measures five domains of adolescent literacy experience aligned to the Literacy Across the Lifespan framework. Likert-scale items are scored 1&ndash;5. Higher scores indicate more positive experiences, stronger self-regulation, or more developed learner identity. Genetic Predisposition uses a risk index (0&ndash;6) and Environment is scored via the FAS-III (0&ndash;13).</div>';
+
+  html += '<div class="rpt-h3">Literacy (5 items, max 25)</div>';
+  html += domainTable(LITERACY_ITEMS, 25);
+
+  html += '<div class="rpt-h3">Self-Regulation (6 items, max 30)</div>';
+  html += domainTable(SELFREG_ITEMS, 30);
+
+  html += '<div class="rpt-h3">Identity as a Learner (6 items, max 30)</div>';
+  html += domainTable(IDENTITY_ITEMS, 30);
+
+  // V. Overall DALE Composite
+  html += '<div class="rpt-h2">V. Overall DALE Composite</div>';
+  html += compositeHTML;
+
+  // VI. Student Voice
+  html += '<div class="rpt-h2">VI. Student Voice</div>';
+  if (q32 || q33 || q34) {
+    if (q32) {
+      html += '<div class="rpt-voice-box"><div class="rpt-voice-prompt">Q32: What is something you are good at that you wish your teachers knew about?</div><div class="rpt-voice-text">' + escHTML(q32) + '</div></div>';
+    }
+    if (q33) {
+      html += '<div class="rpt-voice-box"><div class="rpt-voice-prompt">Q33: Is there anything about your school experience that you wish adults understood better?</div><div class="rpt-voice-text">' + escHTML(q33) + '</div></div>';
+    }
+    if (q34) {
+      html += '<div class="rpt-voice-box"><div class="rpt-voice-prompt">Q34: If you could change one thing about how reading is taught at your school?</div><div class="rpt-voice-text">' + escHTML(q34) + '</div></div>';
+    }
+  } else {
+    html += '<div style="font-size:13px;color:#5a6a78;font-style:italic">No open-ended responses provided.</div>';
+  }
+
+  // Footer
+  html += '<div class="rpt-footer">DALE Pilot Survey v0.1 &middot; Rachel Terra Norton, MS, CCC-SLP &middot; rachelslp.org</div>';
+
+  document.getElementById('report-container').innerHTML = html;
+  document.getElementById('report-modal').classList.add('show');
+}
+
+function escHTML(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+// ─── Download Report as standalone HTML ───
+function downloadReport() {
+  const c = document.getElementById('report-container').innerHTML;
+  const styles = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+  const h = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>DALE Survey Results Summary</title><style>' + styles + '</style></head><body style="background:#fff"><div style="max-width:820px;margin:0 auto;padding:24px 32px">' + c + '</div></body></html>';
+  const b = new Blob([h], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'DALE_Survey_Report_' + new Date().toISOString().slice(0,10) + '.html';
+  a.click();
+}
+
+// ─── Event Listeners ───
+function init() {
+  setupConditionalFields();
+  loadFromStorage();
+
+  document.addEventListener('change', () => {
+    updateProgress();
+    updateScores();
+    saveToStorage();
+  });
+
+  let saveTimeout;
+  document.addEventListener('input', (e) => {
+    if (e.target.matches('textarea, .text-inline')) {
+      updateProgress();
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(saveToStorage, 800);
+    }
+  });
+
+  updateProgress();
+  updateScores();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

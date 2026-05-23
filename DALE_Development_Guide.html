@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DALE Development Guide — Developmental Adolescent Literacy Experiences</title>
+<meta name="description" content="Development guide for the DALE (Developmental Adolescent Literacy Experiences) pilot survey — theoretical framework, item development, scoring, and evidence base.">
+<meta name="author" content="Rachel Terra Norton, MS, CCC-SLP">
+<meta property="og:title" content="DALE Development Guide">
+<meta property="og:description" content="Theoretical framework, survey domains, scoring methodology, and evidence base for the DALE adolescent literacy assessment.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f0f1f3;--surface:#fff;--border:#c5c8cf;--borderLight:#dcdee4;--text:#1a1a2a;--textMed:#3a3c50;--muted:#5a6a78;--teal:#3D5076;--tealDark:#2a3d5e;--tealDeep:#002051;--tealLight:#cdd4e2;--tealFaint:#e8edf3;--gold:#C6B531;--goldBg:#fefadd;--green:#3d6d18;--greenBg:#ecf2e4;--red:#a63d3d;--radius:6px;--shadow:0 1px 4px rgba(0,32,81,.06);--oi-genetic:#0072B2;--oi-environ:#009E73;--oi-literacy:#D55E00;--oi-selfreg:#E69F00;--oi-identity:#CC79A7;--oi-voice:#56B4E9;--oi-outcome:#1B9E9E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Palatino Linotype','Palatino','Book Antiqua','Georgia',serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.75}
+header{background:var(--tealDeep);padding:32px 28px 28px;text-align:center}
+header h1{font-size:24px;font-weight:700;color:#fff;letter-spacing:.03em;margin-bottom:4px}
+header .subtitle{font-size:14px;color:rgba(255,255,255,.7);font-weight:400}
+header .version{font-size:11px;color:rgba(255,255,255,.45);margin-top:6px;letter-spacing:.5px;text-transform:uppercase}
+.layout{max-width:820px;margin:0 auto;padding:32px 24px 60px}
+h2{font-size:20px;font-weight:700;color:var(--tealDeep);margin:36px 0 14px;padding-bottom:8px;border-bottom:3px solid var(--teal)}
+h3{font-size:16px;font-weight:700;color:var(--tealDeep);margin:24px 0 10px}
+h4{font-size:14px;font-weight:700;color:var(--teal);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.3px}
+p{margin-bottom:12px}
+ul,ol{margin:0 0 14px 24px}
+li{margin-bottom:6px}
+a{color:var(--teal);text-decoration:underline}
+a:hover{color:var(--tealDark)}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:24px 28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.callout{padding:14px 18px;border-radius:var(--radius);margin:14px 0;font-size:13.5px;line-height:1.65;border-left:4px solid}
+.callout.info{background:var(--tealFaint);border-color:var(--teal);color:var(--tealDeep)}
+.callout.gold{background:var(--goldBg);border-color:var(--gold);color:#6b5800}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 18px}
+th{background:var(--tealLight);font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--tealDeep);padding:8px 12px;text-align:left;font-weight:700;border:1px solid var(--borderLight)}
+td{padding:8px 12px;border:1px solid var(--borderLight);vertical-align:top}
+tr:nth-child(even) td{background:#f8f9fb}
+.domain-tag{display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.tag-demo{background:#e8eaed;color:#5a6a78}
+.tag-genetic{background:#d4eaf7;color:var(--oi-genetic)}
+.tag-environ{background:#d0f0e6;color:#007a5a}
+.tag-literacy{background:#fce0cc;color:#b04e00}
+.tag-selfreg{background:#fdf0cc;color:#b07d00}
+.tag-identity{background:#f5dce8;color:#a3577f}
+.tag-voice{background:#d8edfa;color:#3d8dbf}
+.ref-list{font-size:13px;line-height:1.7}
+.ref-list li{margin-bottom:10px}
+.ref-list .ref-tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 8px;border-radius:8px;margin-left:6px;vertical-align:middle}
+.ref-tag-framework{background:#d4eaf7;color:var(--oi-genetic)}
+.ref-tag-original{background:#fce0cc;color:#b04e00}
+.ref-tag-fas{background:#d0f0e6;color:#007a5a}
+.ref-tag-method{background:#e8eaed;color:#5a6a78}
+.ref-tag-longit{background:#f5dce8;color:#a3577f}
+.ref-tag-hle{background:#fdf0cc;color:#b07d00}
+.ref-tag-cog{background:#d4eaf7;color:var(--oi-genetic)}
+.ref-tag-item{background:#d8edfa;color:#3d8dbf}
+.toc{background:var(--surface);border:1.5px solid var(--teal);border-radius:8px;padding:20px 28px;margin-bottom:28px}
+.toc h3{margin-top:0;font-size:14px;text-transform:uppercase;letter-spacing:.5px}
+.toc ol{margin-left:20px;font-size:14px}
+.toc li{margin-bottom:4px}
+.toc a{text-decoration:none;color:var(--tealDeep)}
+.toc a:hover{text-decoration:underline}
+.framework-diagram{text-align:center;margin:20px 0;padding:24px;background:var(--tealFaint);border-radius:8px;border:1.5px solid var(--tealLight)}
+.framework-diagram .boxes{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.framework-diagram .box{padding:10px 16px;border-radius:6px;font-size:12px;font-weight:600;color:#fff;min-width:110px;text-align:center}
+.arrow{font-size:24px;color:var(--teal);margin:8px 0}
+footer{text-align:center;font-size:11.5px;color:var(--muted);padding:30px 20px;line-height:1.6;border-top:1px solid var(--borderLight);margin-top:40px}
+footer strong{color:var(--textMed)}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  header{padding:20px;background:#002051!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .layout{padding:16px 0}
+  .card{box-shadow:none;border-color:#ccc;page-break-inside:avoid}
+  h2{page-break-after:avoid}
+  table{page-break-inside:avoid}
+  @page{margin:.6in .7in}
+}
+@media(max-width:768px){
+  .layout{padding:20px 14px 40px}
+  .card{padding:18px 16px}
+  .framework-diagram .boxes{flex-direction:column;align-items:center}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DALE Development Guide</h1>
+  <div class="subtitle">Developmental Adolescent Literacy Experiences &mdash; Pilot Survey v0.1</div>
+  <div class="version">Rachel Terra Norton, MS, CCC-SLP &bull; rachelslp.org &bull; Spring 2026</div>
+</header>
+
+<div class="layout">
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li><a href="#overview">Overview &amp; Purpose</a></li>
+      <li><a href="#framework">Theoretical Framework</a></li>
+      <li><a href="#domains">Survey Domains &amp; Item Development</a></li>
+      <li><a href="#scoring">Scoring &amp; Interpretation</a></li>
+      <li><a href="#references">References &amp; Evidence Base</a></li>
+      <li><a href="#administration">Administration Guide</a></li>
+      <li><a href="#limitations">Limitations &amp; Future Directions</a></li>
+    </ol>
+  </div>
+
+  <!-- ═══ 1. OVERVIEW ═══ -->
+  <h2 id="overview">1. Overview &amp; Purpose</h2>
+
+  <div class="card">
+    <p>The <strong>Developmental Adolescent Literacy Experiences (DALE)</strong> survey is a pilot self-report instrument designed to capture the multidimensional nature of literacy development in adolescents ages 11&ndash;21. Unlike traditional reading assessments that measure discrete skills in isolation, the DALE examines the developmental, environmental, self-regulatory, and identity-based factors that shape literacy trajectories across the lifespan.</p>
+
+    <p>The DALE was developed to address a gap in existing assessment tools: while validated measures exist for individual constructs (e.g., family affluence, self-regulation, academic identity), no single instrument integrates these domains through a literacy-specific, adolescent-centered lens informed by contemporary reading science.</p>
+
+    <h4>Target Population</h4>
+    <ul>
+      <li>Adolescents and young adults ages 11&ndash;21</li>
+      <li>Students in grades 7&ndash;12+, including those in alternative, therapeutic, residential, and justice-connected educational settings</li>
+      <li>Designed with sensitivity to neurodivergent learners, particularly those with dyslexia, ADHD, and related learning differences</li>
+    </ul>
+
+    <h4>Intended Uses</h4>
+    <ul>
+      <li><strong>Clinical screening:</strong> Identify students whose literacy trajectories may benefit from additional support or intervention</li>
+      <li><strong>Educational planning:</strong> Inform IEP teams, literacy specialists, and school psychologists with a holistic profile of a student's literacy experience</li>
+      <li><strong>Research:</strong> Generate data on the interaction between genetic, environmental, self-regulatory, and identity factors in adolescent literacy</li>
+      <li><strong>Program evaluation:</strong> Measure shifts in self-regulation, identity, and perceived literacy experience pre/post intervention</li>
+    </ul>
+  </div>
+
+  <!-- ═══ 2. THEORETICAL FRAMEWORK ═══ -->
+  <h2 id="framework">2. Theoretical Framework</h2>
+
+  <div class="card">
+    <p>The DALE is grounded in three complementary theoretical models that together provide a comprehensive view of literacy development:</p>
+
+    <h3>2.1 Direct and Indirect Effects Model of Reading (DIER)</h3>
+    <p>Kim (2020) proposed that reading comprehension is the product of both direct contributors (word reading, vocabulary, background knowledge) and indirect contributors (executive function, perspective-taking, monitoring). The DIER model underscores that literacy is not reducible to decoding alone&mdash;higher-order cognitive and self-regulatory processes mediate reading outcomes, particularly in adolescence when texts become more complex.</p>
+
+    <h3>2.2 Cumulative Risk and Resilience Model of Dyslexia</h3>
+    <p>Catts &amp; Petscher (2022) articulated a model in which dyslexia emerges from cumulative risk factors (genetic predisposition, limited oral language, reduced home literacy environment) and is buffered by resilience factors (strong instruction, growth mindset, metacognitive skills, social support). This model directly informs the DALE&rsquo;s multi-domain structure: rather than treating reading difficulty as a fixed deficit, the survey captures both risk and resilience across the lifespan.</p>
+
+    <h3>2.3 Environmental/Chemical Phenotypes of Learning Difficulties</h3>
+    <p>Margolis et al. (2025) demonstrated that environmental factors&mdash;including socioeconomic status, exposure to adversity, and educational opportunity&mdash;produce phenotypic expressions of reading difficulty that are distinct from genetically driven dyslexia but may present similarly. This research justifies the DALE&rsquo;s inclusion of environmental and contextual measures alongside literacy-specific items.</p>
+
+    <div class="framework-diagram" style="padding:10px 10px 18px;background:#fff;border:1.5px solid var(--borderLight)">
+      <strong style="font-size:14px;color:var(--tealDeep);display:block;margin-bottom:4px">Literacy Across the Lifespan Framework (Norton, 2026)</strong>
+      <p style="font-size:11px;color:var(--muted);margin:0 0 8px">The DALE survey domains map directly to this integrated framework</p>
+      <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:660px;height:auto" role="img" aria-label="Literacy Across the Lifespan framework diagram showing five domains flowing into Outcomes in Adulthood">
+        <defs>
+          <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#555"/></marker>
+          <filter id="ds" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".12"/></filter>
+        </defs>
+
+        <!-- Self-Regulation (top-center) -->
+        <rect x="275" y="30" width="160" height="70" rx="10" fill="#E69F00" filter="url(#ds)"/>
+        <text x="355" y="60" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Self-</text>
+        <text x="355" y="78" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Regulation</text>
+
+        <!-- Environment (mid-left) -->
+        <rect x="100" y="145" width="160" height="70" rx="10" fill="#009E73" filter="url(#ds)"/>
+        <text x="180" y="186" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Arial,sans-serif">Environment</text>
+
+        <!-- Literacy (mid-right) -->
+        <rect x="440" y="145" width="160" height="70" rx="10" fill="#D55E00" filter="url(#ds)"/>
+        <text x="520" y="186" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Arial,sans-serif">Literacy</text>
+
+        <!-- Genetic Predisposition (bottom-left) -->
+        <rect x="30" y="280" width="175" height="70" rx="10" fill="#0072B2" filter="url(#ds)"/>
+        <text x="118" y="309" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Genetic</text>
+        <text x="118" y="327" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Predisposition</text>
+
+        <!-- Identity as a Learner (bottom-right) -->
+        <rect x="500" y="280" width="170" height="70" rx="10" fill="#CC79A7" filter="url(#ds)"/>
+        <text x="585" y="309" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Identity as a</text>
+        <text x="585" y="327" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Learner</text>
+
+        <!-- Outcomes circle (center) -->
+        <circle cx="355" cy="310" r="58" fill="var(--oi-outcome)" filter="url(#ds)"/>
+        <text x="355" y="300" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Outcomes</text>
+        <text x="355" y="316" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Arial,sans-serif">in</text>
+        <text x="355" y="332" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Arial,sans-serif">Adulthood</text>
+
+        <!-- Arrows: each domain -> Outcomes -->
+        <!-- Genetic -> Outcomes -->
+        <line x1="205" y1="315" x2="294" y2="312" stroke="#0072B2" stroke-width="3" marker-end="url(#ah)"/>
+        <!-- Environment -> Outcomes -->
+        <line x1="220" y1="215" x2="310" y2="272" stroke="#009E73" stroke-width="3" marker-end="url(#ah)"/>
+        <!-- Self-Regulation -> Outcomes -->
+        <line x1="355" y1="100" x2="355" y2="249" stroke="#E69F00" stroke-width="3" marker-end="url(#ah)"/>
+        <!-- Literacy -> Outcomes -->
+        <line x1="480" y1="215" x2="400" y2="272" stroke="#D55E00" stroke-width="3" marker-end="url(#ah)"/>
+        <!-- Identity -> Outcomes -->
+        <line x1="500" y1="315" x2="416" y2="312" stroke="#CC79A7" stroke-width="3" marker-end="url(#ah)"/>
+
+        <!-- Curved feedback arrows between adjacent domains -->
+        <path d="M 210,145 Q 250,90 275,68" stroke="#009E73" stroke-width="1.5" fill="none" stroke-dasharray="5,3" opacity=".6"/>
+        <path d="M 435,68 Q 460,90 490,145" stroke="#E69F00" stroke-width="1.5" fill="none" stroke-dasharray="5,3" opacity=".6"/>
+        <path d="M 580,215 Q 595,245 590,280" stroke="#D55E00" stroke-width="1.5" fill="none" stroke-dasharray="5,3" opacity=".6"/>
+      </svg>
+    </div>
+
+    <h4>Key Principles from the Framework</h4>
+    <ul>
+      <li><strong>Asymmetrical opportunity:</strong> Many pathways lead to risk, while resilience factors offer accessible intervention points with compounding benefits</li>
+      <li><strong>Developmental compounding:</strong> Early patterns build on themselves and shape later life outcomes; the more time spent on either trajectory, the more likely one remains on it</li>
+      <li><strong>Modifiable stressors:</strong> Environmental factors remain changeable intervention targets, though later intervention becomes progressively harder</li>
+    </ul>
+  </div>
+
+  <!-- ═══ 3. SURVEY DOMAINS ═══ -->
+  <h2 id="domains">3. Survey Domains &amp; Item Development</h2>
+
+  <!-- Part 1: Demographics -->
+  <div class="card">
+    <h3><span class="domain-tag tag-demo">Part 1</span> &nbsp;About You &mdash; Demographics</h3>
+    <p><strong>Items:</strong> Q1&ndash;Q5 &nbsp;|&nbsp; <strong>Scored:</strong> No (contextual)</p>
+
+    <p>Demographic items collect age, grade, gender identity, race/ethnicity, and school type. These items are not scored but enable subgroup analysis and ensure the instrument reaches its intended diverse population. The inclusion of therapeutic day schools, residential treatment schools, alternative schools, and justice-connected programs reflects the DALE&rsquo;s commitment to capturing experiences of marginalized and system-involved youth who are disproportionately affected by literacy difficulties.</p>
+
+    <table>
+      <tr><th>Item</th><th>Rationale</th><th>Source/Adaptation</th></tr>
+      <tr><td>Q1: Age</td><td>Captures developmental stage; 11&ndash;21 range spans early through late adolescence</td><td>Standard demographic practice</td></tr>
+      <tr><td>Q2: Grade</td><td>Controls for instructional exposure; includes &ldquo;12+&rdquo; and &ldquo;Not currently in a grade&rdquo; for out-of-school youth</td><td>Panorama Student Survey (2023)</td></tr>
+      <tr><td>Q3: Gender</td><td>Gender differences documented in reading motivation and self-concept</td><td>Inclusive options following AERA guidelines</td></tr>
+      <tr><td>Q4: Race/Ethnicity</td><td>Racial disparities in literacy outcomes linked to systemic opportunity gaps</td><td>U.S. Census categories with &ldquo;select all that apply&rdquo;</td></tr>
+      <tr><td>Q5: School Type</td><td>School context shapes instructional quality, peer environment, and identity development</td><td>Novel item for DALE</td></tr>
+    </table>
+  </div>
+
+  <!-- Part 2: Genetic Predisposition -->
+  <div class="card">
+    <h3><span class="domain-tag tag-genetic">Part 2</span> &nbsp;Genetic Predisposition</h3>
+    <p><strong>Items:</strong> Q6, Q6b, Q6c &nbsp;|&nbsp; <strong>Scored:</strong> Yes (0&ndash;6 risk index) &nbsp;|&nbsp; <strong>Scale:</strong> Inverted risk scoring (higher = fewer risk factors)</p>
+
+    <p>These items screen for neurological and developmental factors that may place a student on a different literacy trajectory. They are scored as a risk index where higher scores indicate fewer genetic/neurological risk factors (greater resilience).</p>
+
+    <table>
+      <tr><th>Item</th><th>Rationale &amp; Evidence</th></tr>
+      <tr><td>Q6: Dyslexia/reading disability diagnosis</td><td>Self-reported dyslexia status provides essential context for interpreting all other domain scores. Catts &amp; Petscher (2022) emphasize that genetic predisposition interacts with environmental and instructional factors to shape reading outcomes.</td></tr>
+      <tr><td>Q6b: Family history of reading difficulty</td><td>Family history of dyslexia is one of the strongest predictors of reading difficulty. Khanolainen et al. (2024) found that parental dyslexia significantly predicted reading fluency growth trajectories from grade 2 to age 23.</td></tr>
+      <tr><td>Q6c: Co-occurring diagnoses</td><td>ADHD, autism spectrum, speech/language disorders, and intellectual disability frequently co-occur with reading difficulty. Liang &amp; Li (2019) documented cognitive differences between children with learning difficulties and typically developing peers, with family environment as a moderating factor.</td></tr>
+    </table>
+  </div>
+
+  <!-- Part 3: Environment -->
+  <div class="card">
+    <h3><span class="domain-tag tag-environ">Part 3</span> &nbsp;Environment</h3>
+    <p><strong>Items:</strong> Q7&ndash;Q14 &nbsp;|&nbsp; <strong>Scored:</strong> Q7&ndash;Q12 (FAS-III composite)</p>
+
+    <h4>Family Affluence Scale III (Q7&ndash;Q12)</h4>
+    <p>The FAS-III is a validated, internationally standardized 6-item measure of family material wealth developed by the Health Behaviour in School-aged Children (HBSC) study. It was designed specifically for adolescent self-report, avoiding the unreliability of asking children to estimate household income directly.</p>
+
+    <div class="callout info">
+      <strong>Why FAS-III instead of Free/Reduced Lunch status?</strong> Fazlul, Koedel, &amp; Parsons (2023) demonstrated that free and reduced-price meal (FRM) enrollment is a poor proxy for student poverty, with enrollment rates far exceeding income eligibility thresholds. The FAS-III provides a more reliable, student-reported measure of socioeconomic context.
+    </div>
+
+    <p>Scoring follows the HBSC coding guidance (Torsheim, 2019): items are summed to a composite score of 0&ndash;13, then classified into affluence categories (Low: 0&ndash;3, Medium: 4&ndash;6, High: 7&ndash;9, Very High: 10&ndash;13). The original FAS-III was developed and validated through qualitative fieldwork with 11-, 13-, and 15-year-olds across Scotland (Hartley, Levin, &amp; Currie, 2015) and subsequently refined through 25 years of international use (Currie et al., 2024).</p>
+
+    <h4>Educational Opportunity (Q13&ndash;Q14)</h4>
+    <p>Two additional items capture disruptions to educational opportunity: disciplinary exclusions (Q13) and special education service receipt (Q14). These items are not scored in the FAS composite but are included in the report as contextual flags. Disciplinary actions, particularly suspensions and expulsions, disproportionately affect students with disabilities and students of color, creating compounding barriers to literacy development.</p>
+
+    <table>
+      <tr><th>Item</th><th>FAS-III Scoring</th><th>Source</th></tr>
+      <tr><td>Q7: Car ownership</td><td>No = 0, One = 1, Two+ = 2</td><td>HBSC FAS-III (Torsheim, 2019)</td></tr>
+      <tr><td>Q8: Own bedroom</td><td>No = 0, Yes = 1</td><td>HBSC FAS-III</td></tr>
+      <tr><td>Q9: Computers</td><td>None = 0, One = 1, Two = 2, 2+ = 3</td><td>HBSC FAS-III</td></tr>
+      <tr><td>Q10: Bathrooms</td><td>None = 0, One = 1, Two = 2, 2+ = 3</td><td>HBSC FAS-III</td></tr>
+      <tr><td>Q11: Dishwasher</td><td>No = 0, Yes = 1</td><td>HBSC FAS-III</td></tr>
+      <tr><td>Q12: Holidays</td><td>None = 0, Once = 1, Twice = 2, 2+ = 3</td><td>HBSC FAS-III</td></tr>
+      <tr><td>Q13: Disciplinary action</td><td>Not scored (contextual)</td><td>Novel item for DALE</td></tr>
+      <tr><td>Q14: Special education</td><td>Not scored (contextual)</td><td>Novel item for DALE</td></tr>
+    </table>
+  </div>
+
+  <!-- Part 4: Literacy -->
+  <div class="card">
+    <h3><span class="domain-tag tag-literacy">Part 4</span> &nbsp;Literacy</h3>
+    <p><strong>Items:</strong> Q15&ndash;Q19 &nbsp;|&nbsp; <strong>Scored:</strong> Yes (5&ndash;25 points) &nbsp;|&nbsp; <strong>Scale:</strong> 5-point Likert</p>
+
+    <p>The Literacy domain captures retrospective self-reported reading experiences during childhood. Items ask respondents to recall the ease or difficulty of early reading acquisition, compare themselves to classmates, and reflect on specific skills (decoding, spelling). This retrospective approach draws on research demonstrating that adolescents and adults can reliably report on their early reading history (Khanolainen et al., 2024), and that early reading experiences shape later literacy identity and motivation.</p>
+
+    <div class="callout gold">
+      <strong>Design decision:</strong> Items are framed retrospectively (&ldquo;When you were first learning to read&hellip;&rdquo;) rather than assessing current skill. This is intentional: the DALE is not a reading test. It captures the <em>experienced trajectory</em> of literacy development, which influences self-concept and engagement with text independent of current measured ability.
+    </div>
+
+    <table>
+      <tr><th>Item</th><th>Construct Measured</th><th>Evidence Base</th></tr>
+      <tr><td>Q15: Ease of learning to read</td><td>Perceived reading acquisition difficulty</td><td>Adapted from adult dyslexia screening questionnaires; Catts &amp; Petscher (2022) cumulative risk model</td></tr>
+      <tr><td>Q16: Reading ability vs. classmates</td><td>Social comparison in literacy</td><td>Panorama Student Survey (2023) comparison framing; self-concept literature</td></tr>
+      <tr><td>Q17: Sounding out words</td><td>Phonological decoding experience</td><td>DIER model (Kim, 2020)&mdash;word reading as direct contributor</td></tr>
+      <tr><td>Q18: Spelling naturalness</td><td>Orthographic processing experience</td><td>Spelling as proxy for orthographic knowledge; connected to phonological awareness</td></tr>
+      <tr><td>Q19: Pace of reading acquisition</td><td>Developmental trajectory perception</td><td>Khanolainen et al. (2024) longitudinal reading fluency growth trajectories</td></tr>
+    </table>
+  </div>
+
+  <!-- Part 5: Self-Regulation -->
+  <div class="card">
+    <h3><span class="domain-tag tag-selfreg">Part 5</span> &nbsp;Self-Regulation</h3>
+    <p><strong>Items:</strong> Q20&ndash;Q25 &nbsp;|&nbsp; <strong>Scored:</strong> Yes (6&ndash;30 points) &nbsp;|&nbsp; <strong>Scale:</strong> 5-point Likert</p>
+
+    <p>Self-regulation items assess executive function and emotional regulation in the school context. The DIER model (Kim, 2020) identifies executive function as an indirect but critical contributor to reading comprehension. Items span two sub-constructs:</p>
+
+    <ul>
+      <li><strong>Cognitive self-regulation</strong> (Q20&ndash;Q22): Readiness to learn, sustained attention, and task initiation</li>
+      <li><strong>Emotional self-regulation</strong> (Q23&ndash;Q25): Frustration tolerance, emotional recovery, and reflective responding</li>
+    </ul>
+
+    <table>
+      <tr><th>Item</th><th>Construct</th><th>Source/Adaptation</th></tr>
+      <tr><td>Q20: Ready to learn</td><td>Cognitive readiness / task orientation</td><td>Adapted from Panorama Education Student Survey (2023) &ldquo;Self-Management&rdquo; topic</td></tr>
+      <tr><td>Q21: Staying focused</td><td>Sustained attention</td><td>Panorama &ldquo;Self-Management&rdquo;; executive function literature</td></tr>
+      <tr><td>Q22: Starting without procrastinating</td><td>Task initiation / inhibitory control</td><td>Panorama &ldquo;Self-Management&rdquo;; Panorama Check-Ins Question Bank (2024)</td></tr>
+      <tr><td>Q23: Managing frustration</td><td>Frustration tolerance</td><td>Adapted from Panorama &ldquo;Emotion Regulation&rdquo; topic</td></tr>
+      <tr><td>Q24: Calming down when upset</td><td>Emotional recovery</td><td>Panorama &ldquo;Emotion Regulation&rdquo;; Panorama Check-Ins Question Bank (2024)</td></tr>
+      <tr><td>Q25: Pause before reacting</td><td>Reflective responding / cognitive flexibility</td><td>Panorama &ldquo;Self-Management&rdquo;; Panorama Check-Ins Question Bank (2024)</td></tr>
+    </table>
+
+    <div class="callout info">
+      Self-regulation items draw heavily on the Panorama Education validated survey framework, which has been administered to millions of students nationally. Items were adapted to match the DALE&rsquo;s literacy-adjacent focus and 5-point response scale.
+    </div>
+  </div>
+
+  <!-- Part 6: Identity as a Learner -->
+  <div class="card">
+    <h3><span class="domain-tag tag-identity">Part 6</span> &nbsp;Identity as a Learner</h3>
+    <p><strong>Items:</strong> Q26&ndash;Q31 &nbsp;|&nbsp; <strong>Scored:</strong> Yes (6&ndash;30 points) &nbsp;|&nbsp; <strong>Scale:</strong> 5-point Likert</p>
+
+    <p>Identity items capture academic self-concept, self-efficacy, growth mindset, and sense of belonging. These constructs are drawn from the resilience side of Catts &amp; Petscher&rsquo;s (2022) model, where growth mindset, metacognitive skills, and social support buffer against reading difficulty.</p>
+
+    <table>
+      <tr><th>Item</th><th>Construct</th><th>Source/Adaptation</th></tr>
+      <tr><td>Q26: Confidence in learning</td><td>Academic self-efficacy</td><td>Adapted from Panorama &ldquo;Self-Efficacy&rdquo; topic; Bandura&rsquo;s self-efficacy theory</td></tr>
+      <tr><td>Q27: Figuring out hard material</td><td>Persistence / mastery orientation</td><td>Panorama &ldquo;Self-Efficacy&rdquo;; growth mindset literature</td></tr>
+      <tr><td>Q28: Belief that effort helps</td><td>Growth mindset</td><td>Panorama &ldquo;Growth Mindset&rdquo; topic; Dweck (2006)</td></tr>
+      <tr><td>Q29: Improvement over past year</td><td>Perceived growth trajectory</td><td>Novel item for DALE; developmental compounding principle (Norton, 2026)</td></tr>
+      <tr><td>Q30: Adults understand strengths</td><td>Relational trust / recognition</td><td>Adapted from Panorama &ldquo;Teacher-Student Relationships&rdquo; topic</td></tr>
+      <tr><td>Q31: Belonging at school</td><td>School belonging</td><td>Adapted from Panorama &ldquo;Sense of Belonging&rdquo; topic</td></tr>
+    </table>
+  </div>
+
+  <!-- Open-Ended -->
+  <div class="card">
+    <h3><span class="domain-tag tag-voice">Your Voice</span> &nbsp;Open-Ended Reflections</h3>
+    <p><strong>Items:</strong> Q32&ndash;Q34 &nbsp;|&nbsp; <strong>Scored:</strong> No (qualitative)</p>
+
+    <p>Three open-ended prompts give students the opportunity to describe their strengths, communicate unmet needs, and propose changes to reading instruction. These items center student voice and provide qualitative context that domain scores alone cannot capture.</p>
+
+    <ul>
+      <li><strong>Q32:</strong> &ldquo;What is something you are good at that you wish your teachers knew about?&rdquo; &mdash; Elicits unrecognized strengths</li>
+      <li><strong>Q33:</strong> &ldquo;Is there anything about your school experience that you wish adults or teachers understood better?&rdquo; &mdash; Surfaces gaps in adult perception</li>
+      <li><strong>Q34:</strong> &ldquo;If you could change one thing about how reading is taught at your school, what would it be?&rdquo; &mdash; Student-driven instructional feedback</li>
+    </ul>
+  </div>
+
+  <!-- ═══ 4. SCORING ═══ -->
+  <h2 id="scoring">4. Scoring &amp; Interpretation</h2>
+
+  <div class="card">
+    <h3>4.1 Domain Scoring</h3>
+    <p>All five framework domains are scored on a risk/resilience continuum where higher scores indicate greater resilience (fewer risk factors, more positive experiences).</p>
+    <table>
+      <tr><th>Domain</th><th>Items</th><th>Range</th><th>Method</th></tr>
+      <tr><td>Genetic Predisposition</td><td>Q6, Q6b, Q6c</td><td>0&ndash;6</td><td>Risk index: No/None = 2, Not sure = 1, Yes/Any = 0 per item. Higher = fewer risk factors.</td></tr>
+      <tr><td>Environment (FAS-III)</td><td>Q7&ndash;Q12</td><td>0&ndash;13</td><td>Sum of item values per HBSC coding; &ldquo;Prefer not to say&rdquo; treated as missing</td></tr>
+      <tr><td>Literacy</td><td>Q15&ndash;Q19</td><td>5&ndash;25</td><td>Sum of 5-point Likert ratings (1=lowest, 5=highest)</td></tr>
+      <tr><td>Self-Regulation</td><td>Q20&ndash;Q25</td><td>6&ndash;30</td><td>Sum of 5-point Likert ratings</td></tr>
+      <tr><td>Identity as a Learner</td><td>Q26&ndash;Q31</td><td>6&ndash;30</td><td>Sum of 5-point Likert ratings</td></tr>
+    </table>
+
+    <h4>Genetic Predisposition Scoring Detail</h4>
+    <table>
+      <tr><th>Item</th><th>Response</th><th>Score</th></tr>
+      <tr><td>Q6: Dyslexia/reading disability</td><td>No = 2, Not sure = 1, Yes = 0</td><td>0&ndash;2</td></tr>
+      <tr><td>Q6b: Family history</td><td>No = 2, Not sure = 1, Yes = 0</td><td>0&ndash;2</td></tr>
+      <tr><td>Q6c: Co-occurring diagnoses</td><td>None = 2, Not sure = 1, One diagnosis = 1, Two+ = 0</td><td>0&ndash;2</td></tr>
+    </table>
+
+    <h3>4.2 Percentage Conversion</h3>
+    <p>Each domain raw score is converted to a percentage of maximum possible score:</p>
+    <p style="text-align:center;font-size:14px;background:var(--tealFaint);padding:10px;border-radius:var(--radius)">
+      <strong>Domain % = (Raw Score / Maximum Possible) &times; 100</strong>
+    </p>
+
+    <h3>4.3 Composite Score</h3>
+    <p>The Overall DALE Score is the unweighted mean of all five domain percentages:</p>
+    <p style="text-align:center;font-size:14px;background:var(--tealFaint);padding:10px;border-radius:var(--radius)">
+      <strong>Overall = (Genetic % + Environment % + Literacy % + Self-Regulation % + Identity %) / 5</strong>
+    </p>
+
+    <h3>4.4 Interpretation Tiers</h3>
+    <table>
+      <tr><th>Tier</th><th>Percentage Range</th><th>Interpretation</th></tr>
+      <tr><td style="background:#fdf0ef;color:#a63d3d;font-weight:600">At Risk</td><td>&lt; 40%</td><td>Significant risk factors identified; target for therapeutic intervention</td></tr>
+      <tr><td style="background:#fefadd;color:#856404;font-weight:600">Developing</td><td>40&ndash;59%</td><td>Some risk factors present; monitor and consider targeted support</td></tr>
+      <tr><td style="background:#e8edf3;color:#3D5076;font-weight:600">Moderate Resilience</td><td>60&ndash;79%</td><td>Adequate protective factors; maintain current supports</td></tr>
+      <tr><td style="background:#ecf2e4;color:#3d6d18;font-weight:600">Strong Resilience</td><td>80&ndash;100%</td><td>Area of strength; strong protective and resilience factors</td></tr>
+    </table>
+
+    <h3>4.5 FAS-III Affluence Categories</h3>
+    <table>
+      <tr><th>Category</th><th>Score Range</th><th>Interpretation</th></tr>
+      <tr><td>Low</td><td>0&ndash;3</td><td>Limited material resources; environmental risk factor</td></tr>
+      <tr><td>Medium</td><td>4&ndash;6</td><td>Moderate material resources</td></tr>
+      <tr><td>High</td><td>7&ndash;9</td><td>Above-average material resources</td></tr>
+      <tr><td>Very High</td><td>10&ndash;13</td><td>High material resources; environmental resilience factor</td></tr>
+    </table>
+
+    <div class="callout gold">
+      <strong>Important:</strong> The DALE is a pilot instrument (v0.1) that has not yet undergone psychometric validation. Scores should be interpreted as hypothesis-generating indicators for clinical discussion, not as diagnostic measures. The DALE should be used alongside standardized assessments and clinical judgment.
+    </div>
+  </div>
+
+  <!-- ═══ 5. REFERENCES ═══ -->
+  <h2 id="references">5. References &amp; Evidence Base</h2>
+
+  <div class="card">
+    <h3>5.1 Primary Theoretical Sources</h3>
+    <ol class="ref-list">
+      <li>Catts, H. W., &amp; Petscher, Y. (2022). A cumulative risk and resilience model of dyslexia. <em>Journal of Learning Disabilities, 55</em>(3), 171&ndash;184. <span class="ref-tag ref-tag-framework">Framework</span></li>
+      <li>Kim, Y.-S. G. (2020). Hierarchical and dynamic relations of language and cognitive skills to reading comprehension: Testing the direct and indirect effects model of reading (DIER). <em>Journal of Educational Psychology, 112</em>(4), 667&ndash;684. <span class="ref-tag ref-tag-framework">Framework</span></li>
+      <li>Margolis, A. E., et al. (2025). Environmental/chemical phenotypes of learning difficulties. <em>Translational Psychiatry</em>. <span class="ref-tag" style="background:#d0e6f5;color:#2874A6">Framework</span></li>
+      <li>Norton, R. T. (2026). Literacy across the lifespan [Seminar presentation]. <span class="ref-tag ref-tag-original">Original Framework</span></li>
+    </ol>
+
+    <h3>5.2 Environmental Domain Sources</h3>
+    <ol class="ref-list">
+      <li>Currie, C., Alem&aacute;n D&iacute;az, A. Y., Bos&aacute;kov&aacute;, L., &amp; de Looze, M. (2024). The international Family Affluence Scale (FAS): Charting 25 years of indicator development, evidence produced, and policy impact on adolescent health inequalities. <em>SSM &ndash; Population Health, 25</em>, 101602. <span class="ref-tag ref-tag-fas">FAS Validation</span></li>
+      <li>Fazlul, I., Koedel, C., &amp; Parsons, E. (2023). Free and reduced-price meal enrollment does not measure student poverty: Evidence and policy significance. <em>Economics of Education Review, 94</em>, 102383. <span class="ref-tag ref-tag-method">Methodology</span></li>
+      <li>Hartley, J. E. K., Levin, K., &amp; Currie, C. (2015). A new version of the HBSC Family Affluence Scale &ndash; FAS III: Scottish qualitative findings from the international FAS development study. <em>Child Indicators Research, 9</em>, 233&ndash;245. <span class="ref-tag ref-tag-fas">FAS Development</span></li>
+      <li>Torsheim, T. (2019). HBSC Family Affluence Scale coding guidance (HBSC Methods Note 1). HBSC Data Management Centre, University of Bergen. <span class="ref-tag ref-tag-fas">Scoring Protocol</span></li>
+    </ol>
+
+    <h3>5.3 Literacy &amp; Cognitive Development Sources</h3>
+    <ol class="ref-list">
+      <li>Khanolainen, D., Psyridou, M., Eklund, K., Aro, T., &amp; Torppa, M. (2024). Predicting reading fluency growth from grade 2 to age 23 with parental and child factors. <em>Scientific Studies of Reading, 28</em>(5), 443&ndash;466. <span class="ref-tag ref-tag-longit">Longitudinal Evidence</span></li>
+      <li>Kumar, T. (2025). To ask rather than to tell: Using the Questionnaire of Home Environment Literacy Practices to enhance home-school collaborations. <em>School Community Journal, 35</em>(1). <span class="ref-tag ref-tag-hle">HLE Instrument</span></li>
+      <li>Liang, F., &amp; Li, P. (2019). Characteristics of cognitive function in children with learning difficulties. <em>Translational Neuroscience, 10</em>, 141&ndash;146. <span class="ref-tag ref-tag-cog">Cognitive Profiles</span></li>
+    </ol>
+
+    <h3>5.4 Item Development &amp; Instrument Sources</h3>
+    <ol class="ref-list">
+      <li>Panorama Education. (2024). <em>Panorama Student Survey: Topics and questions for students, grades 3&ndash;12</em> (User guide). panoramaed.com. <span class="ref-tag ref-tag-item">Item Adaptation</span></li>
+      <li>Panorama Education. (2024). <em>Question bank: Student check-ins &mdash; 100+ questions across well-being, life skills, and more</em>. panoramaed.com. <span class="ref-tag ref-tag-item">Item Adaptation</span></li>
+    </ol>
+  </div>
+
+  <!-- ═══ 6. ADMINISTRATION ═══ -->
+  <h2 id="administration">6. Administration Guide</h2>
+
+  <div class="card">
+    <h3>6.1 Format</h3>
+    <p>The DALE is administered as a single-page digital survey (HTML). It runs entirely in the browser with no server-side dependencies, making it suitable for use on school devices, personal devices, and in settings with limited internet connectivity (responses are saved to browser local storage).</p>
+
+    <h3>6.2 Estimated Time</h3>
+    <p>10&ndash;15 minutes for the full survey (34 items including 3 open-ended prompts).</p>
+
+    <h3>6.3 Instructions for Administrators</h3>
+    <ul>
+      <li>Explain that the survey is anonymous and voluntary</li>
+      <li>Emphasize that there are no right or wrong answers</li>
+      <li>Encourage students to answer based on their genuine experiences, not what they think the &ldquo;correct&rdquo; answer is</li>
+      <li>Allow students to skip items they are uncomfortable answering (all items include &ldquo;Prefer not to say&rdquo; where appropriate)</li>
+      <li>For students with reading difficulty, offer to read items aloud or use text-to-speech software</li>
+      <li>Ensure students have adequate time; do not rush the open-ended prompts</li>
+    </ul>
+
+    <h3>6.4 Digital Features</h3>
+    <ul>
+      <li><strong>Autosave:</strong> Responses are continuously saved to browser local storage and persist across sessions</li>
+      <li><strong>Progress bar:</strong> Visual indicator of survey completion percentage</li>
+      <li><strong>Live scoring:</strong> Domain scores update in real time as items are completed</li>
+      <li><strong>Report generation:</strong> A formatted clinical report can be generated and printed/saved as PDF directly from the survey</li>
+      <li><strong>JSON export:</strong> Raw response data can be exported for research or integration with other systems</li>
+    </ul>
+
+    <h3>6.5 Accessibility</h3>
+    <ul>
+      <li>Responsive design works on desktop, tablet, and mobile devices</li>
+      <li>Semantic HTML with proper label associations for screen readers</li>
+      <li>High-contrast color scheme meeting WCAG AA guidelines</li>
+      <li>Keyboard-navigable form elements</li>
+    </ul>
+  </div>
+
+  <!-- ═══ 7. LIMITATIONS ═══ -->
+  <h2 id="limitations">7. Limitations &amp; Future Directions</h2>
+
+  <div class="card">
+    <h3>7.1 Current Limitations</h3>
+    <ul>
+      <li><strong>Pilot status:</strong> The DALE v0.1 has not undergone psychometric validation (reliability, construct validity, factor analysis). Item performance is unknown.</li>
+      <li><strong>Self-report bias:</strong> All items rely on student self-report, which may be subject to social desirability, recall bias (particularly in the retrospective literacy domain), and developmental differences in metacognitive self-awareness.</li>
+      <li><strong>No normative data:</strong> Interpretation tiers are theoretically derived, not empirically normed. Cut-scores should be treated as provisional.</li>
+      <li><strong>Cross-cultural validity:</strong> Items and response options have not been evaluated for cross-cultural or cross-linguistic equivalence beyond English-speaking U.S. populations.</li>
+      <li><strong>Equal domain weighting:</strong> The composite score weights all four domains equally. Empirical data may reveal that certain domains are more predictive of literacy outcomes than others.</li>
+    </ul>
+
+    <h3>7.2 Future Directions</h3>
+    <ul>
+      <li><strong>Pilot administration:</strong> Conduct initial data collection with a diverse sample of adolescents to evaluate item performance and response distributions</li>
+      <li><strong>Psychometric analysis:</strong> Assess internal consistency (Cronbach&rsquo;s alpha), test-retest reliability, and exploratory factor analysis to confirm domain structure</li>
+      <li><strong>Concurrent validity:</strong> Correlate DALE scores with standardized reading assessments (e.g., WIAT, GORT, WJ-IV) to establish criterion validity</li>
+      <li><strong>Sensitivity to change:</strong> Evaluate whether the DALE can detect meaningful change in literacy-related factors pre/post intervention</li>
+      <li><strong>Language adaptation:</strong> Develop Spanish-language and other translations for linguistically diverse populations</li>
+      <li><strong>Longitudinal tracking:</strong> Implement serial administration to track developmental changes across the adolescent period</li>
+    </ul>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <strong>DALE Development Guide</strong> | Pilot Survey v0.1<br>
+    Rachel Terra Norton, MS, CCC-SLP | rachelslp.org<br>
+    <a href="index.html" style="color:var(--teal);font-size:11.5px;display:inline-block;margin-top:4px">Open DALE Survey</a><br>
+    <span style="font-size:10px;margin-top:4px;display:inline-block">Document version: May 2026 | This instrument is provided for educational and research purposes.</span>
+  </footer>
+
+</div>
+</body>
+</html>
